@@ -86,9 +86,8 @@ def select_variant(names) -> str:
 def fetch_huggingface() -> Path:
     """Download the matching pinned build into the Hugging Face cache; return its directory."""
 
-    # Plain huggingface_hub rather than kernels.get_kernel: kernels sends an
-    # invalid User-Agent when HF_HUB_DISABLE_TELEMETRY is set, which makes
-    # every one of its Hub requests fail.
+    # Download with huggingface_hub, like the ModelScope path, so both sources
+    # are verified and recorded the same way.
     from huggingface_hub import HfApi, snapshot_download
     from huggingface_hub.hf_api import RepoFolder
 
