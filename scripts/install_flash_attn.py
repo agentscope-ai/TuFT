@@ -25,6 +25,7 @@ Exit codes: 0 kernel ready, 1 kernel unavailable for this environment.
 """
 
 import argparse
+import importlib
 import os
 import sys
 from pathlib import Path
@@ -51,18 +52,31 @@ def environment() -> str:
     )
 
 
+def kernels_module(name: str):
+    """A kernels module by name: kernels 0.19 moved them under kernels._internals."""
+
+    try:
+        return importlib.import_module(f"kernels._internals.{name}")
+    except ModuleNotFoundError as exc:
+        # Fall back only when the module itself is missing (kernels 0.18), not
+        # when one of its imports is, such as sigstore.
+        if exc.name not in ("kernels._internals", f"kernels._internals.{name}"):
+            raise
+    return importlib.import_module(f"kernels.{name}")
+
+
 def select_variant(names) -> str:
     """The build variant the kernels resolver picks for this environment."""
 
-    from kernels.variants import parse_variant, resolve_variant
+    variants_module = kernels_module("variants")
 
     variants = []
     for name in names:
         try:
-            variants.append(parse_variant(name))
+            variants.append(variants_module.parse_variant(name))
         except ValueError:
             continue
-    variant, _ = resolve_variant(variants)
+    variant, _ = variants_module.resolve_variant(variants)
     if variant is None:
         raise RuntimeError(f"No {FLASH_ATTN2_KERNEL} build matches this environment")
     print(f"Selected build variant: {variant.variant_str}")
@@ -124,11 +138,23 @@ def fetch_modelscope(kernels_dir: Path) -> Path:
 def verify(variant_dir: Path) -> None:
     """Require the Hub build's sigstore signature and file digests, whatever the transport."""
 
-    from kernels.verify import VerificationResult, verify_variant
+    from kernels import Metadata
+    from kernels._rust import KernelLocation, Oid
 
-    result = verify_variant(variant_dir)
-    if not isinstance(result, VerificationResult.Success):
-        raise RuntimeError(f"Signature verification of {variant_dir} failed: {result}")
+    digest_module = kernels_module("digest")
+    verify_module = kernels_module("verify")
+    location = KernelLocation.remote(
+        FLASH_ATTN2_KERNEL, Oid.from_str(FLASH_ATTN2_KERNEL_REVISION), variant_dir.name
+    )
+    signature = verify_module.verify_signature(variant_dir, location=location, cache=False)
+    if not isinstance(signature, verify_module.SignatureVerificationResult.Success):
+        raise RuntimeError(f"Signature verification of {variant_dir} failed: {signature}")
+    metadata = Metadata.read_from_file(variant_dir / "metadata.json")
+    digest = digest_module.verify_digest(
+        variant_dir, metadata=metadata, location=location, cache=False
+    )
+    if not isinstance(digest, digest_module.DigestVerificationResult.Success):
+        raise RuntimeError(f"Digest verification of {variant_dir} failed: {digest}")
     print("Verified the sigstore signature and file digests of the downloaded build")
 
 
