@@ -39,10 +39,8 @@ from tuft.backends.attention import (
 
 
 SOURCES = ("huggingface", "modelscope")
-# ModelScope's mirror stopped syncing in July 2026 and has no version 3 builds,
-# so it serves the older per-torch builds (identical to the Hub's main branch),
-# which pass the same GQA smoke test on torch 2.11.
-MODELSCOPE_REVISION = "9cc36782d0673051d2e21f5c3985e111c353cf3a"
+# The ModelScope mirror's v3 branch, holding the same builds as FLASH_ATTN2_KERNEL_REVISION.
+MODELSCOPE_REVISION = "cef1e731da738af0c4f28f6c5e53964e572fc107"
 
 
 def environment() -> str:
