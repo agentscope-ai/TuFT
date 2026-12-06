@@ -15,8 +15,8 @@ from opentelemetry.exporter.otlp.proto.grpc._log_exporter import OTLPLogExporter
 from opentelemetry.exporter.otlp.proto.grpc.metric_exporter import OTLPMetricExporter
 from opentelemetry.exporter.otlp.proto.grpc.trace_exporter import OTLPSpanExporter
 from opentelemetry.instrumentation.logging import LoggingInstrumentor
-from opentelemetry.sdk._logs import LoggerProvider, LoggingHandler
-from opentelemetry.sdk._logs.export import BatchLogRecordProcessor, ConsoleLogExporter
+from opentelemetry.sdk._logs import LoggerProvider
+from opentelemetry.sdk._logs.export import BatchLogRecordProcessor
 from opentelemetry.sdk.metrics import MeterProvider
 from opentelemetry.sdk.metrics.export import (
     ConsoleMetricExporter,
@@ -31,6 +31,18 @@ from tuft.config import TelemetryConfig
 from .metrics import ResourceMetricsCollector, clear_meters
 from .tracing import clear_tracers
 
+
+try:  # opentelemetry-sdk >= 1.39
+    from opentelemetry.sdk._logs.export import ConsoleLogRecordExporter
+except ImportError:
+    from opentelemetry.sdk._logs.export import (
+        ConsoleLogExporter as ConsoleLogRecordExporter,  # type: ignore[attr-defined]
+    )
+
+try:  # opentelemetry-instrumentation-logging >= 0.61b0; opentelemetry-sdk 1.46 removed its own copy
+    from opentelemetry.instrumentation.logging.handler import LoggingHandler
+except ImportError:
+    from opentelemetry.sdk._logs import LoggingHandler  # type: ignore[attr-defined]
 
 logger = logging.getLogger(__name__)
 
@@ -111,7 +123,7 @@ def _init_console_exporters(resource: Resource) -> None:
 
     # Logs
     logger_provider = LoggerProvider(resource=resource)
-    logger_provider.add_log_record_processor(BatchLogRecordProcessor(ConsoleLogExporter()))
+    logger_provider.add_log_record_processor(BatchLogRecordProcessor(ConsoleLogRecordExporter()))
     set_logger_provider(logger_provider)
 
 
@@ -143,7 +155,10 @@ def _init_otlp_exporters(resource: Resource, endpoint: str | None) -> None:
 
 def _configure_logging_integration() -> None:
     """Configure Python logging to integrate with OpenTelemetry."""
-    LoggingInstrumentor().instrument(set_logging_format=True)
+    # Since opentelemetry-instrumentation-logging 0.61b0, instrument() also adds a LoggingHandler to
+    # the root logger. The handler added below is the bridge, so turn that one off: with both, every
+    # record would be exported twice. Older versions ignore the argument.
+    LoggingInstrumentor().instrument(set_logging_format=True, enable_log_auto_instrumentation=False)
 
     # Bridge Python logging to OTel LoggerProvider
     # Get the configured logger provider
