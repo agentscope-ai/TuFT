@@ -25,10 +25,10 @@
 <meta content="在策略蒸馏（OPD） | TuFT" property="og:title"/>
 <meta content="在策略蒸馏（OPD） | TuFT" name="twitter:title"/>
 <link href="../_static/pygments.css?v=03e43079" rel="stylesheet" type="text/css"/>
-<link href="../_static/theme.css?v=d6d7c91b" rel="stylesheet" type="text/css"/>
-<link href="../_static/sphinx-design.min.css?v=95c83b7e" rel="stylesheet" type="text/css"/>
+<link href="../_static/theme.css?v=009055c6" rel="stylesheet" type="text/css"/>
+<link href="../_static/sphinx-design.min.css?v=6a604523" rel="stylesheet" type="text/css"/>
 <link href="../_static/custom.css?v=ad1d39bd" rel="stylesheet" type="text/css"/>
-<link href="../_static/awesome-sphinx-design.css?v=a81faafa" rel="stylesheet" type="text/css"/>
+<link href="../_static/awesome-sphinx-design.css?v=b41b1d54" rel="stylesheet" type="text/css"/>
 <link href="../_static/logo_wo_text.svg" rel="icon"/>
 <link href="../search.html" rel="search" title="搜索"/>
 <link href="../genindex.html" rel="index" title="索引"/>
@@ -143,12 +143,12 @@
 </nav>
 <div id="content" role="main">
 <section class="tex2jax_ignore mathjax_ignore" id="opd">
-<h1>在策略蒸馏（OPD）<a class="headerlink" href="#opd" title="Link to this heading">¶</a></h1>
+<span id="在策略蒸馏opd"></span><h1>在策略蒸馏（OPD）<a class="headerlink" href="#opd" title="Link to this heading">¶</a></h1>
 <p>本指南演示如何在<strong>运行中的 TuFT 服务器</strong>上完成<strong>在策略蒸馏（On-Policy Distillation，OPD）</strong>——让<em>学生</em>模型在<strong>自己采样的轨迹上</strong>逐 token 对齐<em>教师</em>模型的输出分布。完整可运行代码位于 <a class="reference external" href="https://github.com/agentscope-ai/TuFT/tree/main/examples/on_policy_distillation"><code class="docutils literal notranslate"><span class="pre">examples/on_policy_distillation/</span></code></a>（<code class="docutils literal notranslate"><span class="pre">train.py</span></code>、<code class="docutils literal notranslate"><span class="pre">dataset.py</span></code>、<code class="docutils literal notranslate"><span class="pre">config.yaml</span></code>）。这既是一份通用的 OPD 指南，也记录了在 TuFT 上端到端跑通所需的实践细节（教师对数概率、反向 KL 优势、单卡与多卡部署）。</p>
 <p>OPD 采用 Thinking Machines 博客 <a class="reference external" href="https://thinkingmachines.ai/blog/on-policy-distillation/"><em>On-Policy Distillation</em></a> 中的配方。它兼具蒸馏的<strong>逐 token 密集监督</strong>（每个 token 都有训练信号，而 RL 整条轨迹只有一个标量奖励）与<strong>在策略采样</strong>（学生在自己的轨迹上学习，避免了离策略 SFT 的误差累积）。在 TuFT 上，它复用<strong>与 RL 完全相同的机制</strong>：<code class="docutils literal notranslate"><span class="pre">importance_sampling</span></code> 损失，只是把逐 token 优势设为教师与学生的对数概率之差。</p>
 <hr class="docutils"/>
 <section id="id1">
-<h2>您将学到<a class="headerlink" href="#id1" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id1'">¶</a></h2>
+<span id="您将学到"></span><h2>您将学到<a class="headerlink" href="#id1" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id1'">¶</a></h2>
 <ol class="arabic simple">
 <li><p>什么是<strong>在策略蒸馏</strong>，以及什么情况下应选择它而非 <strong>SFT</strong> 或 <strong>RL</strong></p></li>
 <li><p>如何用 <code class="docutils literal notranslate"><span class="pre">compute_logprobs</span></code> 获取<strong>教师模型</strong>对学生 token 的<strong>逐 token 对数概率</strong></p></li>
@@ -159,7 +159,7 @@
 </section>
 <hr class="docutils"/>
 <section id="id2">
-<h2>目录<a class="headerlink" href="#id2" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id2'">¶</a></h2>
+<span id="目录"></span><h2>目录<a class="headerlink" href="#id2" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id2'">¶</a></h2>
 <ol class="arabic simple">
 <li><p><a class="reference internal" href="#opd-sft-rl">何时选择 OPD 而非 SFT 或 RL</a></p></li>
 <li><p><a class="reference internal" href="#id3">任务设置</a></p></li>
@@ -180,7 +180,7 @@
 </section>
 <hr class="docutils"/>
 <section id="opd-sft-rl">
-<h2>何时选择 OPD 而非 SFT 或 RL<a class="headerlink" href="#opd-sft-rl" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#opd-sft-rl'">¶</a></h2>
+<span id="何时选择-opd-而非-sft-或-rl"></span><h2>何时选择 OPD 而非 SFT 或 RL<a class="headerlink" href="#opd-sft-rl" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#opd-sft-rl'">¶</a></h2>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>对比维度</p></th>
@@ -221,7 +221,7 @@
 </section>
 <hr class="docutils"/>
 <section id="id3">
-<h2>任务设置<a class="headerlink" href="#id3" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id3'">¶</a></h2>
+<span id="任务设置"></span><h2>任务设置<a class="headerlink" href="#id3" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id3'">¶</a></h2>
 <p>我们使用 <strong><a class="reference external" href="https://huggingface.co/datasets/openai/gsm8k">GSM8K</a></strong> 小学数学应用题。</p>
 <table class="docutils align-default">
 <thead>
@@ -259,7 +259,7 @@
 </section>
 <hr class="docutils"/>
 <section id="id4">
-<h2>最小训练示例（OPD）<a class="headerlink" href="#id4" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id4'">¶</a></h2>
+<span id="最小训练示例opd"></span><h2>最小训练示例（OPD）<a class="headerlink" href="#id4" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id4'">¶</a></h2>
 <p>以下实验在 <a class="reference internal" href="../deployment/modal.html"><span class="std std-doc">Modal</span></a> 上的<strong>单张 NVIDIA A100-40GB</strong> 上完成（教师与学生共用基础模型，<code class="docutils literal notranslate"><span class="pre">colocate:</span> <span class="pre">true</span></code>；24GB 的 L4 也能跑，只需调小 batch/group）。运行前，先用 <a class="reference external" href="https://github.com/agentscope-ai/TuFT/blob/main/examples/on_policy_distillation/config.yaml"><code class="docutils literal notranslate"><span class="pre">examples/on_policy_distillation/config.yaml</span></code></a> 启动一台服务器。</p>
 <p>整个循环只用到三个你在 RL 指南中已经熟悉的 TuFT 调用——<code class="docutils literal notranslate"><span class="pre">sample</span></code>、<code class="docutils literal notranslate"><span class="pre">compute_logprobs</span></code> 和 <code class="docutils literal notranslate"><span class="pre">forward_backward(...,</span> <span class="pre">loss_fn="importance_sampling")</span></code>：</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><code><span id="line-1"><span class="kn">import</span><span class="w"> </span><span class="nn">tinker</span>
@@ -280,9 +280,9 @@
 </section>
 <hr class="docutils"/>
 <section id="id5">
-<h2>关键概念<a class="headerlink" href="#id5" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id5'">¶</a></h2>
+<span id="关键概念"></span><h2>关键概念<a class="headerlink" href="#id5" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id5'">¶</a></h2>
 <section id="id6">
-<h3>OPD 训练循环<a class="headerlink" href="#id6" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id6'">¶</a></h3>
+<span id="opd-训练循环"></span><h3>OPD 训练循环<a class="headerlink" href="#id6" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id6'">¶</a></h3>
 <p>每一步都完全<strong>在策略</strong>：先把最新的学生权重同步到采样器，让学生用不含示例的提示词自行作答，再让教师对这些一模一样的 token 打分。</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><code><span id="line-1"><span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">NUM_STEPS</span><span class="p">):</span>
 </span><span id="line-2">    <span class="c1"># 1. 在策略：从当前学生采样。</span>
@@ -318,7 +318,7 @@
 </div>
 </section>
 <section id="compute-logprobs">
-<h3>通过 compute_logprobs 获取教师对数概率<a class="headerlink" href="#compute-logprobs" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#compute-logprobs'">¶</a></h3>
+<span id="通过-compute_logprobs-获取教师对数概率"></span><h3>通过 compute_logprobs 获取教师对数概率<a class="headerlink" href="#compute-logprobs" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#compute-logprobs'">¶</a></h3>
 <p><code class="docutils literal notranslate"><span class="pre">compute_logprobs(prompt)</span></code> 为提示词中的每个 token 返回一个该模型下的对数概率——<code class="docutils literal notranslate"><span class="pre">lp[i]</span> <span class="pre">=</span> <span class="pre">log</span> <span class="pre">P(token_i</span> <span class="pre">|</span> <span class="pre">token_0..i-1)</span></code>。要让<strong>教师</strong>给<strong>学生</strong>的回答打分，只需把教师的上下文与学生采出的 token ID 拼接起来（直接复用 ID，不重新分词），再切出回答区间：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span><code><span id="line-1">teacher_input = [ 教师上下文（P 个 token） ][ 学生回答（T 个 token） ]
 </span><span id="line-2">                                             ^
@@ -328,7 +328,7 @@
 <p>位置 <code class="docutils literal notranslate"><span class="pre">P</span> <span class="pre">+</span> <span class="pre">j</span></code> 上的值，就是教师在自己的 few-shot 上下文下、对学生第 <code class="docutils literal notranslate"><span class="pre">j</span></code> 个回答 token 给出的对数概率——它与采样时返回的 <code class="docutils literal notranslate"><span class="pre">seq.logprobs[j]</span></code>（学生自己对同一 token 的对数概率）逐位对齐。</p>
 </section>
 <section id="token-kl">
-<h3>逐 token 反向 KL 优势<a class="headerlink" href="#token-kl" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#token-kl'">¶</a></h3>
+<span id="逐-token-反向-kl-优势"></span><h3>逐 token 反向 KL 优势<a class="headerlink" href="#token-kl" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#token-kl'">¶</a></h3>
 <p>令 <code class="docutils literal notranslate"><span class="pre">advantage[t]</span> <span class="pre">=</span> <span class="pre">teacher_logprob[t]</span> <span class="pre">−</span> <span class="pre">student_logprob[t]</span></code>，这正是<strong>负的逐 token 反向 KL</strong> <code class="docutils literal notranslate"><span class="pre">−KL(student</span> <span class="pre">‖</span> <span class="pre">teacher)</span></code> 的单样本估计：在学生采样分布的期望下，它等于该位置上 <code class="docutils literal notranslate"><span class="pre">teacher</span> <span class="pre">−</span> <span class="pre">student</span></code> 的平均，即 <code class="docutils literal notranslate"><span class="pre">−D_KL</span></code>。把它代入 <code class="docutils literal notranslate"><span class="pre">importance_sampling</span></code> 损失</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span><code><span id="line-1">loss = − Σ_t  exp(target_logprob_t − sampling_logprob_t) · advantage_t
 </span></code></pre></div>
@@ -336,7 +336,7 @@
 <p>其梯度（刚采样完就训练时，比值 ≈ 1）就是 REINFORCE 更新 <code class="docutils literal notranslate"><span class="pre">−Σ_t</span> <span class="pre">advantage_t</span> <span class="pre">·</span> <span class="pre">∇</span> <span class="pre">log</span> <span class="pre">π_student(a_t)</span></code>：教师比学生更青睐的 token，概率被<strong>推高</strong>；其余 token 被<strong>压低</strong>——学生因此逐步向教师靠拢。这与 <a class="reference internal" href="countdown-rl.html"><span class="std std-doc">Countdown RL 指南</span></a>用的是同一个损失，唯一的区别在于优势的定义（逐 token 的 KL，而非奖励）。</p>
 </section>
 <section id="opd-datum">
-<h3>OPD 的 Datum 格式<a class="headerlink" href="#opd-datum" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#opd-datum'">¶</a></h3>
+<span id="opd-的-datum-格式"></span><h3>OPD 的 Datum 格式<a class="headerlink" href="#opd-datum" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#opd-datum'">¶</a></h3>
 <p><code class="docutils literal notranslate"><span class="pre">Datum</span></code> 的构造与 RL 示例完全一致，只是 <code class="docutils literal notranslate"><span class="pre">advantages</span></code> 是<strong>逐 token 的列表</strong>（KL 信号），而不是每条轨迹一个标量。提示词区间的优势置零，只有回答 token 参与训练（<code class="docutils literal notranslate"><span class="pre">dataset.py:</span> <span class="pre">build_distillation_datum</span></code>）：</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><code><span id="line-1"><span class="n">model_input</span> <span class="o">=</span> <span class="n">prompt</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">types</span><span class="o">.</span><span class="n">EncodedTextChunk</span><span class="p">(</span><span class="n">tokens</span><span class="o">=</span><span class="n">answer_tokens</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]))</span>
 </span><span id="line-2"><span class="n">ob_len</span> <span class="o">=</span> <span class="n">prompt</span><span class="o">.</span><span class="n">length</span> <span class="o">-</span> <span class="mi">1</span>                       <span class="c1"># 提示词区间：不参与损失</span>
@@ -351,14 +351,14 @@
 <p>服务器负责计算 <code class="docutils literal notranslate"><span class="pre">target_tokens</span></code> 在当前策略下的可微对数概率；<code class="docutils literal notranslate"><span class="pre">logprobs</span></code> 是固定不变的采样对数概率；<code class="docutils literal notranslate"><span class="pre">advantages</span></code> 承载蒸馏信号。</p>
 </section>
 <section id="id7">
-<h3>部署方式<a class="headerlink" href="#id7" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id7'">¶</a></h3>
+<span id="部署方式"></span><h3>部署方式<a class="headerlink" href="#id7" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id7'">¶</a></h3>
 <p>由于教师与学生共用<strong>同一个基础模型</strong>，用 <code class="docutils literal notranslate"><span class="pre">colocate:</span> <span class="pre">true</span></code>（训练与 vLLM 共卡）就能在<strong>一张 GPU</strong> 上跑完全程。若教师是<em>另一个</em>更大的模型，可以放在独立的 TuFT 服务器上——用 <code class="docutils literal notranslate"><span class="pre">--teacher-model</span></code> / <code class="docutils literal notranslate"><span class="pre">--teacher-base-url</span></code> / <code class="docutils literal notranslate"><span class="pre">--teacher-api-key</span></code> 把 <code class="docutils literal notranslate"><span class="pre">train.py</span></code> 指向它。</p>
 <p>不过在换更大的教师之前，值得先了解：<strong>OPD 迁移的是能力本身，而不只是风格</strong>——真正带来收益的，是教师与学生之间实打实的<em>逐 token</em> 能力差距，而不是模型大小。任务不难时，小幅加大教师意义有限（同一家族的两个强模型逐 token 的预测大多一致；我们在 GSM8K 上试过 8B→1.7B 的师生组合，效果并不比这里的同模型 few-shot 方案好）。只有当差距既大又与能力直接相关时，更大的教师才有帮助——比如学生弱得多，或者任务换成 MATH/AIME 这类小模型真正吃力的难题。而本文的同模型 few-shot 方案，正是一种可靠又便宜的「制造差距」方式。</p>
 </section>
 </section>
 <hr class="docutils"/>
 <section id="id8">
-<h2>实验结果<a class="headerlink" href="#id8" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id8'">¶</a></h2>
+<span id="实验结果"></span><h2>实验结果<a class="headerlink" href="#id8" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id8'">¶</a></h2>
 <p>Qwen3-1.7B 学生模型，单张 A100-40GB，<strong>16 步</strong>（batch 8 × group 4），<code class="docutils literal notranslate"><span class="pre">lr=1e-4</span></code>，rank 16，在 100 道留出的 GSM8K 题上贪心解码评测：</p>
 <table class="docutils align-default">
 <thead>
@@ -446,7 +446,7 @@
 </section>
 <hr class="docutils"/>
 <section id="id9">
-<h2>参数选择<a class="headerlink" href="#id9" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id9'">¶</a></h2>
+<span id="参数选择"></span><h2>参数选择<a class="headerlink" href="#id9" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id9'">¶</a></h2>
 <ul class="simple">
 <li><p><strong><code class="docutils literal notranslate"><span class="pre">learning_rate</span></code></strong> —— <code class="docutils literal notranslate"><span class="pre">1e-4</span></code> 是稳妥的默认值（与 RL 示例相同）。反向 KL 比交叉熵更敏感；若损失出现尖峰或学生输出退化，将其减半。</p></li>
 <li><p><strong><code class="docutils literal notranslate"><span class="pre">kl_coef</span></code> / <code class="docutils literal notranslate"><span class="pre">adv_clip</span></code></strong> —— 分别对逐 token 优势做缩放和裁剪。保持 <code class="docutils literal notranslate"><span class="pre">kl_coef=1.0</span></code> 即可；<code class="docutils literal notranslate"><span class="pre">adv_clip</span></code>（默认 <code class="docutils literal notranslate"><span class="pre">10</span></code>）只是为了防范偶发的巨大对数概率差。</p></li>
@@ -459,25 +459,25 @@
 </section>
 <hr class="docutils"/>
 <section id="id10">
-<h2>常见问题<a class="headerlink" href="#id10" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id10'">¶</a></h2>
+<span id="常见问题"></span><h2>常见问题<a class="headerlink" href="#id10" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id10'">¶</a></h2>
 <section id="importance-sampling">
-<h3>（1）为什么用 <code class="docutils literal notranslate"><span class="pre">importance_sampling</span></code>，而不是专门的「蒸馏」损失？<a class="headerlink" href="#importance-sampling" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#importance-sampling'">¶</a></h3>
+<span id="1为什么用-importance_sampling而不是专门的蒸馏损失"></span><h3>（1）为什么用 <code class="docutils literal notranslate"><span class="pre">importance_sampling</span></code>，而不是专门的「蒸馏」损失？<a class="headerlink" href="#importance-sampling" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#importance-sampling'">¶</a></h3>
 <p>因为 OPD <em>本质上就是</em>以逐 token KL 为「奖励」的策略梯度。<code class="docutils literal notranslate"><span class="pre">importance_sampling</span></code> 已经在计算 <code class="docutils literal notranslate"><span class="pre">−Σ</span> <span class="pre">exp(target_lp</span> <span class="pre">−</span> <span class="pre">sampling_lp)</span> <span class="pre">·</span> <span class="pre">advantage</span></code>；令 <code class="docutils literal notranslate"><span class="pre">advantage</span> <span class="pre">=</span> <span class="pre">teacher_lp</span> <span class="pre">−</span> <span class="pre">student_lp</span></code>，它就成了在策略蒸馏更新。不需要任何新的损失函数——而且当采样器与训练器的对数概率出现漂移时，你还免费获得 RL 式的重要性修正。</p>
 </section>
 <section id="kl">
-<h3>（2）教师和学生的提示词不同——KL 还成立吗？<a class="headerlink" href="#kl" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#kl'">¶</a></h3>
+<span id="2教师和学生的提示词不同kl-还成立吗"></span><h3>（2）教师和学生的提示词不同——KL 还成立吗？<a class="headerlink" href="#kl" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#kl'">¶</a></h3>
 <p>成立。学生和教师各自以自己的上下文为条件，在<strong>同一段回答 token</strong> 上定义了两个分布。反向 KL 衡量的正是每个回答位置上这两个条件分布的差异；将其最小化，就是让无示例提示的学生表现得像有 few-shot 提示的教师——这恰恰是上下文蒸馏的目标。</p>
 </section>
 <section id="id11">
-<h3>（3）准确率上去了，但学生还是不输出教师的 <code class="docutils literal notranslate"><span class="pre">####</span></code> 结尾行——为什么？<a class="headerlink" href="#id11" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id11'">¶</a></h3>
+<span id="3准确率上去了但学生还是不输出教师的--结尾行为什么"></span><h3>（3）准确率上去了，但学生还是不输出教师的 <code class="docutils literal notranslate"><span class="pre">####</span></code> 结尾行——为什么？<a class="headerlink" href="#id11" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id11'">¶</a></h3>
 <p>在策略蒸馏只能调整学生<strong>实际采到的</strong> token 的概率。无示例的 Qwen3 学生推理得不错，却从不探索字面的 <code class="docutils literal notranslate"><span class="pre">####</span></code> 标记，教师因此没有机会在学生的轨迹上为它打分（并强化它）。真正被迁移的是教师在学生已产出 token 上的<strong>推理质量与简洁度</strong>——这正是准确率提升的来源。这是在策略方法的一般性质：它们锐化并重新加权已探索的行为，不会凭空移植未探索的 token。（若想同时迁移表面格式，可以把该格式写进学生提示词促使其被探索，或先用少量 SFT 预热。）</p>
 </section>
 <section id="compute-logprobs-none">
-<h3>（4）<code class="docutils literal notranslate"><span class="pre">compute_logprobs</span></code> 在某些位置返回 <code class="docutils literal notranslate"><span class="pre">None</span></code><a class="headerlink" href="#compute-logprobs-none" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#compute-logprobs-none'">¶</a></h3>
+<span id="4compute_logprobs-在某些位置返回-none"></span><h3>（4）<code class="docutils literal notranslate"><span class="pre">compute_logprobs</span></code> 在某些位置返回 <code class="docutils literal notranslate"><span class="pre">None</span></code><a class="headerlink" href="#compute-logprobs-none" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#compute-logprobs-none'">¶</a></h3>
 <p>第一个 token 没有前文，对数概率为 <code class="docutils literal notranslate"><span class="pre">None</span></code>；示例代码把所有 <code class="docutils literal notranslate"><span class="pre">None</span></code> 当作该 token 的零优势处理。由于我们始终切取的是<strong>回答</strong>区间（<code class="docutils literal notranslate"><span class="pre">P</span> <span class="pre">+</span> <span class="pre">j</span></code> 且 <code class="docutils literal notranslate"><span class="pre">P</span> <span class="pre">≥</span> <span class="pre">1</span></code>），这只是防御性处理。</p>
 </section>
 <section id="huggingface-co">
-<h3>（5）数据集下载失败（无法访问 <a class="reference external" href="http://huggingface.co">huggingface.co</a>）<a class="headerlink" href="#huggingface-co" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#huggingface-co'">¶</a></h3>
+<span id="5数据集下载失败无法访问-huggingfaceco"></span><h3>（5）数据集下载失败（无法访问 <a class="reference external" href="http://huggingface.co">huggingface.co</a>）<a class="headerlink" href="#huggingface-co" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#huggingface-co'">¶</a></h3>
 <p>在导入 <code class="docutils literal notranslate"><span class="pre">datasets</span></code> 之前设置镜像：</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><code><span id="line-1"><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 </span><span id="line-2"><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"HF_ENDPOINT"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"https://hf-mirror.com"</span>
@@ -485,7 +485,7 @@
 </div>
 </section>
 <section id="gpu-oom">
-<h3>（6）小显存 GPU 上 OOM 或速度过慢<a class="headerlink" href="#gpu-oom" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#gpu-oom'">¶</a></h3>
+<span id="6小显存-gpu-上-oom-或速度过慢"></span><h3>（6）小显存 GPU 上 OOM 或速度过慢<a class="headerlink" href="#gpu-oom" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#gpu-oom'">¶</a></h3>
 <p>按顺序调低 <code class="docutils literal notranslate"><span class="pre">--max-new-tokens</span></code>、<code class="docutils literal notranslate"><span class="pre">--group-size</span></code>、<code class="docutils literal notranslate"><span class="pre">--batch-size</span></code>，并/或调小 <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code> 中的 <code class="docutils literal notranslate"><span class="pre">sampling_memory_fraction</span></code> / <code class="docutils literal notranslate"><span class="pre">sampling_max_model_len</span></code>。24GB 的 L4 用 <code class="docutils literal notranslate"><span class="pre">--batch-size</span> <span class="pre">4</span> <span class="pre">--group-size</span> <span class="pre">2</span></code> 即可运行；让教师与学生共用基础模型（默认配置），GPU 上就只需常驻一份模型。</p>
 </section>
 </section>
@@ -533,9 +533,9 @@
 <script src="../_static/documentation_options.js?v=88bc7887"></script>
 <script src="../_static/doctools.js?v=9bcbadda"></script>
 <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
-<script defer="defer" src="../_static/theme.js?v=5db23cf8"></script>
+<script defer="defer" src="../_static/theme.js?v=49cc6205"></script>
 <script src="../_static/translations.js?v=beaddf03"></script>
-<script src="../_static/design-tabs.js?v=f930bc37"></script>
+<script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
 <script src="../_static/custom.js?v=d0898e36"></script>
 </body>
 </html>

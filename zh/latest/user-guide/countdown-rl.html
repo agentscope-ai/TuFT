@@ -25,10 +25,10 @@
 <meta content="Countdown 强化学习（RL） | TuFT" property="og:title"/>
 <meta content="Countdown 强化学习（RL） | TuFT" name="twitter:title"/>
 <link href="../_static/pygments.css?v=03e43079" rel="stylesheet" type="text/css"/>
-<link href="../_static/theme.css?v=d6d7c91b" rel="stylesheet" type="text/css"/>
-<link href="../_static/sphinx-design.min.css?v=95c83b7e" rel="stylesheet" type="text/css"/>
+<link href="../_static/theme.css?v=009055c6" rel="stylesheet" type="text/css"/>
+<link href="../_static/sphinx-design.min.css?v=6a604523" rel="stylesheet" type="text/css"/>
 <link href="../_static/custom.css?v=ad1d39bd" rel="stylesheet" type="text/css"/>
-<link href="../_static/awesome-sphinx-design.css?v=a81faafa" rel="stylesheet" type="text/css"/>
+<link href="../_static/awesome-sphinx-design.css?v=b41b1d54" rel="stylesheet" type="text/css"/>
 <link href="../_static/logo_wo_text.svg" rel="icon"/>
 <link href="../search.html" rel="search" title="搜索"/>
 <link href="../genindex.html" rel="index" title="索引"/>
@@ -143,11 +143,11 @@
 </nav>
 <div id="content" role="main">
 <section class="tex2jax_ignore mathjax_ignore" id="countdown-rl">
-<h1>Countdown 强化学习（RL）<a class="headerlink" href="#countdown-rl" title="Link to this heading">¶</a></h1>
+<span id="countdown-强化学习rl"></span><h1>Countdown 强化学习（RL）<a class="headerlink" href="#countdown-rl" title="Link to this heading">¶</a></h1>
 <p>本指南演示如何使用运行中的 TuFT 服务器在 <strong>Countdown</strong> 数据集上进行**强化学习（RL）**微调。完整的可运行代码在 <code class="docutils literal notranslate"><span class="pre">examples/countdown_rl/countdown_rl.ipynb</span></code> notebook 中。虽然这是一个通用的 RL 指南，但它也记录了用户在使用 TuFT 进行 RL 时可能遇到的常见问题，并提供逐步指导帮助他们成功完成端到端运行。</p>
 <hr class="docutils"/>
 <section id="id1">
-<h2>您将学到<a class="headerlink" href="#id1" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id1'">¶</a></h2>
+<span id="您将学到"></span><h2>您将学到<a class="headerlink" href="#id1" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id1'">¶</a></h2>
 <ol class="arabic simple">
 <li><p>如何加载和拆分 <strong>Countdown</strong> 任务并将其转换为<strong>提示词风格</strong>的问题</p></li>
 <li><p>如何设计<strong>基于规则的奖励函数</strong>（格式 + 有效性 + 正确性 + 可选塑形）</p></li>
@@ -157,7 +157,7 @@
 </section>
 <hr class="docutils"/>
 <section id="id2">
-<h2>目录<a class="headerlink" href="#id2" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id2'">¶</a></h2>
+<span id="目录"></span><h2>目录<a class="headerlink" href="#id2" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id2'">¶</a></h2>
 <ol class="arabic simple">
 <li><p><a class="reference internal" href="#id3">数据集</a></p></li>
 <li><p><a class="reference internal" href="#rl">最小训练示例（RL）</a></p></li>
@@ -175,7 +175,7 @@
 </section>
 <hr class="docutils"/>
 <section id="id3">
-<h2>数据集<a class="headerlink" href="#id3" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id3'">¶</a></h2>
+<span id="数据集"></span><h2>数据集<a class="headerlink" href="#id3" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id3'">¶</a></h2>
 <p>本指南使用 <strong><a class="reference external" href="https://huggingface.co/datasets/Jiayi-Pan/Countdown-Tasks-3to4"><code class="docutils literal notranslate"><span class="pre">Jiayi-Pan/Countdown-Tasks-3to4</span></code></a></strong>。</p>
 <table class="docutils align-default">
 <thead>
@@ -202,7 +202,7 @@
 </section>
 <hr class="docutils"/>
 <section id="rl">
-<h2>最小训练示例（RL）<a class="headerlink" href="#rl" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#rl'">¶</a></h2>
+<span id="最小训练示例rl"></span><h2>最小训练示例（RL）<a class="headerlink" href="#rl" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#rl'">¶</a></h2>
 <p>与 Tinker 不同，TuFT 可以在本地 GPU 上运行；以下实验在本地 2× NVIDIA A100-SXM4-80GB 设置上进行（驱动 550.54.15，CUDA 12.9）。运行示例前，请按照<a class="reference internal" href="../getting-started/installation.html"><span class="std std-doc">安装指南</span></a>在本地启动 TuFT 服务器。</p>
 <p>关键 TuFT 调用（完整代码在 <code class="docutils literal notranslate"><span class="pre">examples/countdown_rl/countdown_rl.ipynb</span></code>）：</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><code><span id="line-1"><span class="kn">import</span><span class="w"> </span><span class="nn">tinker</span>
@@ -227,9 +227,9 @@
 </section>
 <hr class="docutils"/>
 <section id="id4">
-<h2>关键概念<a class="headerlink" href="#id4" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id4'">¶</a></h2>
+<span id="关键概念"></span><h2>关键概念<a class="headerlink" href="#id4" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id4'">¶</a></h2>
 <section id="id5">
-<h3>可验证输出的提示词设计<a class="headerlink" href="#id5" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id5'">¶</a></h3>
+<span id="可验证输出的提示词设计"></span><h3>可验证输出的提示词设计<a class="headerlink" href="#id5" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id5'">¶</a></h3>
 <p>当奖励信号可靠时，RL 效果最佳。对于 Countdown，我们强制执行<strong>可验证的输出契约</strong>：</p>
 <ul>
 <li><p>模型必须<strong>仅</strong>在以下标记内输出最终表达式：</p>
@@ -252,7 +252,7 @@
 </section>
 <hr class="docutils"/>
 <section id="id6">
-<h3>奖励设计：格式、有效性、正确性、塑形<a class="headerlink" href="#id6" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id6'">¶</a></h3>
+<span id="奖励设计格式有效性正确性塑形"></span><h3>奖励设计：格式、有效性、正确性、塑形<a class="headerlink" href="#id6" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id6'">¶</a></h3>
 <p>奖励被有意<strong>分解</strong>为多个阶段：</p>
 <ol class="arabic simple">
 <li><p><strong>格式奖励</strong>：输出必须包含 <code class="docutils literal notranslate"><span class="pre">&lt;answer&gt;...&lt;/answer&gt;</span></code></p></li>
@@ -308,7 +308,7 @@
 </section>
 <hr class="docutils"/>
 <section id="id7">
-<h3>组采样和归一化优势<a class="headerlink" href="#id7" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id7'">¶</a></h3>
+<span id="组采样和归一化优势"></span><h3>组采样和归一化优势<a class="headerlink" href="#id7" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id7'">¶</a></h3>
 <p>我们不是每个提示词采样单个完成，而是采样一<strong>组</strong>完成：</p>
 <ul class="simple">
 <li><p>对于每个提示词（问题），采样 <code class="docutils literal notranslate"><span class="pre">GROUP_SIZE</span> <span class="pre">=</span> <span class="pre">G</span></code> 个 rollout。</p></li>
@@ -362,7 +362,7 @@
 </section>
 <hr class="docutils"/>
 <section id="rl-datum">
-<h3>RL 的 Datum 格式<a class="headerlink" href="#rl-datum" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#rl-datum'">¶</a></h3>
+<span id="rl-的-datum-格式"></span><h3>RL 的 Datum 格式<a class="headerlink" href="#rl-datum" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#rl-datum'">¶</a></h3>
 <p>每个采样的 rollout 被转换为包含以下内容的 <code class="docutils literal notranslate"><span class="pre">Datum</span></code>：</p>
 <ul class="simple">
 <li><p><strong><code class="docutils literal notranslate"><span class="pre">model_input</span></code></strong>：提示词 token + 生成的 token（用作下一个 token 预测的输入序列）</p></li>
@@ -403,10 +403,10 @@
 </section>
 <hr class="docutils"/>
 <section id="id8">
-<h2>参数选择<a class="headerlink" href="#id8" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id8'">¶</a></h2>
+<span id="参数选择"></span><h2>参数选择<a class="headerlink" href="#id8" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id8'">¶</a></h2>
 <p>本节解释如何为 Countdown RL 任务选择 <code class="docutils literal notranslate"><span class="pre">lora_rank</span></code> 和 <code class="docutils literal notranslate"><span class="pre">learning_rate</span></code>，并根据提供的实验结果总结结论。本文档基于 <a class="reference external" href="https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507">Qwen/Qwen3-4B-Instruct-2507</a>。</p>
 <section id="lora-rank-learning-rate">
-<h3><code class="docutils literal notranslate"><span class="pre">lora_rank</span></code> 和 <code class="docutils literal notranslate"><span class="pre">learning_rate</span></code> 的作用<a class="headerlink" href="#lora-rank-learning-rate" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#lora-rank-learning-rate'">¶</a></h3>
+<span id="lora_rank-和-learning_rate-的作用"></span><h3><code class="docutils literal notranslate"><span class="pre">lora_rank</span></code> 和 <code class="docutils literal notranslate"><span class="pre">learning_rate</span></code> 的作用<a class="headerlink" href="#lora-rank-learning-rate" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#lora-rank-learning-rate'">¶</a></h3>
 <p>**<code class="docutils literal notranslate"><span class="pre">lora_rank</span></code>（LoRA 适配器秩）**控制适配器容量：</p>
 <ul class="simple">
 <li><p>更高的秩 → 更多可训练参数 → 潜在更高的上限，但更多计算/内存且在 RL 中可能不太稳定</p></li>
@@ -421,7 +421,7 @@
 </section>
 <hr class="docutils"/>
 <section id="id9">
-<h3>图表的实验结论<a class="headerlink" href="#id9" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id9'">¶</a></h3>
+<span id="图表的实验结论"></span><h3>图表的实验结论<a class="headerlink" href="#id9" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id9'">¶</a></h3>
 <p>基于<strong>图 1</strong>（<code class="docutils literal notranslate"><span class="pre">lora_rank</span> <span class="pre">∈</span> <span class="pre">{8,</span> <span class="pre">32,</span> <span class="pre">128}</span></code> 的最终奖励 vs. 学习率）：</p>
 <ol class="arabic simple">
 <li><p><strong>奖励随着 LR 从 <code class="docutils literal notranslate"><span class="pre">1e-6</span></code> 增长到约 <code class="docutils literal notranslate"><span class="pre">1e-4</span></code> 而增加。</strong>
@@ -444,7 +444,7 @@
 </figure>
 </section>
 <section id="id10">
-<h3>实用建议<a class="headerlink" href="#id10" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id10'">¶</a></h3>
+<span id="实用建议"></span><h3>实用建议<a class="headerlink" href="#id10" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id10'">¶</a></h3>
 <p><strong>强默认值（推荐起点）</strong></p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">lora_rank</span> <span class="pre">=</span> <span class="pre">8</span> <span class="pre">或</span> <span class="pre">32</span></code></p></li>
@@ -465,7 +465,7 @@
 </section>
 <hr class="docutils"/>
 <section id="id11">
-<h2>常见问题<a class="headerlink" href="#id11" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id11'">¶</a></h2>
+<span id="常见问题"></span><h2>常见问题<a class="headerlink" href="#id11" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id11'">¶</a></h2>
 <p>您可以参考 <a class="reference internal" href="chat-sft.html"><span class="std std-doc">Chat SFT 指南</span></a>中的常见问题部分。我们将来也会添加更多与 RL 相关的问答。</p>
 </section>
 </section>
@@ -506,9 +506,9 @@
 <script src="../_static/documentation_options.js?v=88bc7887"></script>
 <script src="../_static/doctools.js?v=9bcbadda"></script>
 <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
-<script defer="defer" src="../_static/theme.js?v=5db23cf8"></script>
+<script defer="defer" src="../_static/theme.js?v=49cc6205"></script>
 <script src="../_static/translations.js?v=beaddf03"></script>
-<script src="../_static/design-tabs.js?v=f930bc37"></script>
+<script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
 <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
 <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 <script src="../_static/custom.js?v=d0898e36"></script>

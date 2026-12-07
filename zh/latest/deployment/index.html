@@ -25,10 +25,10 @@
 <meta content="部署 | TuFT" property="og:title"/>
 <meta content="部署 | TuFT" name="twitter:title"/>
 <link href="../_static/pygments.css?v=03e43079" rel="stylesheet" type="text/css"/>
-<link href="../_static/theme.css?v=d6d7c91b" rel="stylesheet" type="text/css"/>
-<link href="../_static/sphinx-design.min.css?v=95c83b7e" rel="stylesheet" type="text/css"/>
+<link href="../_static/theme.css?v=009055c6" rel="stylesheet" type="text/css"/>
+<link href="../_static/sphinx-design.min.css?v=6a604523" rel="stylesheet" type="text/css"/>
 <link href="../_static/custom.css?v=ad1d39bd" rel="stylesheet" type="text/css"/>
-<link href="../_static/awesome-sphinx-design.css?v=a81faafa" rel="stylesheet" type="text/css"/>
+<link href="../_static/awesome-sphinx-design.css?v=b41b1d54" rel="stylesheet" type="text/css"/>
 <link href="../_static/logo_wo_text.svg" rel="icon"/>
 <link href="../search.html" rel="search" title="搜索"/>
 <link href="../genindex.html" rel="index" title="索引"/>
@@ -142,7 +142,7 @@
 </nav>
 <div id="content" role="main">
 <section class="tex2jax_ignore mathjax_ignore" id="id1">
-<h1>部署<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h1>
+<span id="部署"></span><h1>部署<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h1>
 <div class="tip admonition">
 <p class="admonition-title">🚀 没有 GPU？没问题！</p>
 <p>运行 TuFT 并不需要你自己拥有 GPU。这些指南将展示如何在<strong>按量付费的云服务商</strong>上搭建一个 TuFT
@@ -188,7 +188,7 @@ Hugging Face Jobs</div>
 </div>
 </div>
 <section id="id2">
-<h2>我应该选择哪一个？<a class="headerlink" href="#id2" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id2'">¶</a></h2>
+<span id="我应该选择哪一个"></span><h2>我应该选择哪一个？<a class="headerlink" href="#id2" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id2'">¶</a></h2>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>如果你想要……</p></th>
@@ -212,8 +212,8 @@ Hugging Face Jobs</div>
 </tbody>
 </table>
 </section>
-<section id="gpu">
-<span id="keeping-the-gpu-busy"></span><h2>保持 GPU 繁忙<a class="headerlink" href="#gpu" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#gpu'">¶</a></h2>
+<section id="keeping-the-gpu-busy">
+<span id="gpu"></span><span id="保持-gpu-繁忙"></span><h2>保持 GPU 繁忙<a class="headerlink" href="#keeping-the-gpu-busy" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#keeping-the-gpu-busy'">¶</a></h2>
 <p>单个由笔记本驱动的训练运行会让租用的 GPU <strong>利用率不足</strong>：客户端要做数据分词、
 构建批次，并在多次 GPU 计算突发之间等待 HTTP 往返，因此 GPU 在大部分运行时间里都处于空闲状态。由于 TuFT 是
 <strong>多租户</strong>的，一个已部署的服务器可以在同一块 GPU 上承载<strong>多个并发的任务或用户</strong>——
@@ -231,7 +231,7 @@ Hugging Face Jobs</div>
 <div class="sticky top-16 -mt-10 max-h-[calc(100vh-5rem)] h-full overflow-y-auto pt-6 space-y-2"><p class="font-medium">On this page</p>
 <ul>
 <li><a :data-current="activeSection === '#id2'" class="reference internal" href="#id2">我应该选择哪一个？</a></li>
-<li><a :data-current="activeSection === '#gpu'" class="reference internal" href="#gpu">保持 GPU 繁忙</a></li>
+<li><a :data-current="activeSection === '#keeping-the-gpu-busy'" class="reference internal" href="#keeping-the-gpu-busy">保持 GPU 繁忙</a></li>
 </ul>
 </div>
 </aside>
@@ -248,9 +248,9 @@ Hugging Face Jobs</div>
 <script src="../_static/documentation_options.js?v=88bc7887"></script>
 <script src="../_static/doctools.js?v=9bcbadda"></script>
 <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
-<script defer="defer" src="../_static/theme.js?v=5db23cf8"></script>
+<script defer="defer" src="../_static/theme.js?v=49cc6205"></script>
 <script src="../_static/translations.js?v=beaddf03"></script>
-<script src="../_static/design-tabs.js?v=f930bc37"></script>
+<script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
 <script src="../_static/custom.js?v=d0898e36"></script>
 </body>
 </html>

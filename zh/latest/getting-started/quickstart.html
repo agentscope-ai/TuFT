@@ -25,10 +25,10 @@
 <meta content="快速开始 | TuFT" property="og:title"/>
 <meta content="快速开始 | TuFT" name="twitter:title"/>
 <link href="../_static/pygments.css?v=03e43079" rel="stylesheet" type="text/css"/>
-<link href="../_static/theme.css?v=d6d7c91b" rel="stylesheet" type="text/css"/>
-<link href="../_static/sphinx-design.min.css?v=95c83b7e" rel="stylesheet" type="text/css"/>
+<link href="../_static/theme.css?v=009055c6" rel="stylesheet" type="text/css"/>
+<link href="../_static/sphinx-design.min.css?v=6a604523" rel="stylesheet" type="text/css"/>
 <link href="../_static/custom.css?v=ad1d39bd" rel="stylesheet" type="text/css"/>
-<link href="../_static/awesome-sphinx-design.css?v=a81faafa" rel="stylesheet" type="text/css"/>
+<link href="../_static/awesome-sphinx-design.css?v=b41b1d54" rel="stylesheet" type="text/css"/>
 <link href="../_static/logo_wo_text.svg" rel="icon"/>
 <link href="../search.html" rel="search" title="搜索"/>
 <link href="../genindex.html" rel="index" title="索引"/>
@@ -143,11 +143,11 @@
 </nav>
 <div id="content" role="main">
 <section class="tex2jax_ignore mathjax_ignore" id="id1">
-<h1>快速开始<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h1>
+<span id="快速开始"></span><h1>快速开始<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h1>
 <p>本示例演示如何使用 <a class="reference external" href="https://pypi.org/project/tinker/">Tinker SDK</a> 通过 TuFT 进行训练与推理。</p>
 <p>在运行代码之前，请确保服务器在端口 10610 上运行。有关启动服务器的说明，请参阅<a class="reference internal" href="installation.html"><span class="std std-doc">安装指南</span></a>。</p>
 <section id="id2">
-<h2>1. 数据准备<a class="headerlink" href="#id2" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id2'">¶</a></h2>
+<span id="1-数据准备"></span><h2>1. 数据准备<a class="headerlink" href="#id2" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id2'">¶</a></h2>
 <p>按照 TuFT 期望的格式准备训练数据：</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><code><span id="line-1"><span class="kn">import</span><span class="w"> </span><span class="nn">tinker</span>
 </span><span id="line-2"><span class="kn">from</span><span class="w"> </span><span class="nn">tinker</span><span class="w"> </span><span class="kn">import</span> <span class="n">types</span>
@@ -194,7 +194,7 @@
 </div>
 </section>
 <section id="id3">
-<h2>2. 训练<a class="headerlink" href="#id3" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id3'">¶</a></h2>
+<span id="2-训练"></span><h2>2. 训练<a class="headerlink" href="#id3" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id3'">¶</a></h2>
 <p>创建 LoRA 训练客户端并执行前向/反向传播和优化器步骤：</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><code><span id="line-1"><span class="c1"># 创建 LoRA 训练客户端</span>
 </span><span id="line-2"><span class="n">training</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">create_lora_training_client</span><span class="p">(</span><span class="n">base_model</span><span class="o">=</span><span class="n">base_model</span><span class="p">,</span> <span class="n">rank</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">train_unembed</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
@@ -215,7 +215,7 @@
 </div>
 </section>
 <section id="id4">
-<h2>3. 保存检查点<a class="headerlink" href="#id4" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id4'">¶</a></h2>
+<span id="3-保存检查点"></span><h2>3. 保存检查点<a class="headerlink" href="#id4" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id4'">¶</a></h2>
 <p>保存训练好的模型检查点和推理权重：</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><code><span id="line-1"><span class="c1"># 保存检查点用于恢复训练</span>
 </span><span id="line-2"><span class="n">checkpoint</span> <span class="o">=</span> <span class="n">training</span><span class="o">.</span><span class="n">save_state</span><span class="p">(</span><span class="s2">"demo-checkpoint"</span><span class="p">)</span><span class="o">.</span><span class="n">result</span><span class="p">(</span><span class="n">timeout</span><span class="o">=</span><span class="mi">60</span><span class="p">)</span>
@@ -240,7 +240,7 @@
 </div>
 </section>
 <section id="id5">
-<h2>4. 推理<a class="headerlink" href="#id5" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id5'">¶</a></h2>
+<span id="4-推理"></span><h2>4. 推理<a class="headerlink" href="#id5" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id5'">¶</a></h2>
 <p>加载保存的权重并生成 token：</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><code><span id="line-1"><span class="c1"># 使用保存的权重创建推理客户端</span>
 </span><span id="line-2"><span class="n">sampling</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">create_sampling_client</span><span class="p">(</span><span class="n">model_path</span><span class="o">=</span><span class="n">sampler_weights</span><span class="o">.</span><span class="n">path</span><span class="p">)</span>
@@ -272,7 +272,7 @@
 </div></blockquote>
 </section>
 <section id="id6">
-<h2>下一步<a class="headerlink" href="#id6" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id6'">¶</a></h2>
+<span id="下一步"></span><h2>下一步<a class="headerlink" href="#id6" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id6'">¶</a></h2>
 <ul class="simple">
 <li><p>了解 <a class="reference internal" href="../user-guide/chat-sft.html"><span class="std std-doc">Chat SFT</span></a> 进行聊天数据的监督微调</p></li>
 <li><p>探索 <a class="reference internal" href="../user-guide/countdown-rl.html"><span class="std std-doc">Countdown RL</span></a> 了解强化学习示例</p></li>
@@ -305,9 +305,9 @@
 <script src="../_static/documentation_options.js?v=88bc7887"></script>
 <script src="../_static/doctools.js?v=9bcbadda"></script>
 <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
-<script defer="defer" src="../_static/theme.js?v=5db23cf8"></script>
+<script defer="defer" src="../_static/theme.js?v=49cc6205"></script>
 <script src="../_static/translations.js?v=beaddf03"></script>
-<script src="../_static/design-tabs.js?v=f930bc37"></script>
+<script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
 <script src="../_static/custom.js?v=d0898e36"></script>
 </body>
 </html>

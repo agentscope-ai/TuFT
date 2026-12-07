@@ -25,10 +25,10 @@
 <meta content="在 Modal 上部署 | TuFT" property="og:title"/>
 <meta content="在 Modal 上部署 | TuFT" name="twitter:title"/>
 <link href="../_static/pygments.css?v=03e43079" rel="stylesheet" type="text/css"/>
-<link href="../_static/theme.css?v=d6d7c91b" rel="stylesheet" type="text/css"/>
-<link href="../_static/sphinx-design.min.css?v=95c83b7e" rel="stylesheet" type="text/css"/>
+<link href="../_static/theme.css?v=009055c6" rel="stylesheet" type="text/css"/>
+<link href="../_static/sphinx-design.min.css?v=6a604523" rel="stylesheet" type="text/css"/>
 <link href="../_static/custom.css?v=ad1d39bd" rel="stylesheet" type="text/css"/>
-<link href="../_static/awesome-sphinx-design.css?v=a81faafa" rel="stylesheet" type="text/css"/>
+<link href="../_static/awesome-sphinx-design.css?v=b41b1d54" rel="stylesheet" type="text/css"/>
 <link href="../_static/logo_wo_text.svg" rel="icon"/>
 <link href="../search.html" rel="search" title="搜索"/>
 <link href="../genindex.html" rel="index" title="索引"/>
@@ -143,7 +143,7 @@
 </nav>
 <div id="content" role="main">
 <section class="tex2jax_ignore mathjax_ignore" id="modal">
-<h1>在 Modal 上部署<a class="headerlink" href="#modal" title="Link to this heading">¶</a></h1>
+<span id="在-modal-上部署"></span><h1>在 Modal 上部署<a class="headerlink" href="#modal" title="Link to this heading">¶</a></h1>
 <p><a class="reference external" href="https://modal.com">Modal</a> 是一个无服务器（Serverless）GPU 平台：你部署一个容器，它仅在有请求处理时才运行在 GPU 上，空闲时缩容至零。本指南将带你从头到尾完成整个流程——配置一个 TuFT 服务器、将其部署到 Modal、在本地（笔记本）驱动训练，在 <code class="docutils literal notranslate"><span class="pre">Qwen/Qwen3-0.6B</span></code> 上训练一个"像尤达大师那样说话"的 LoRA，并下载该适配器——而且<strong>无需本地 GPU</strong>。</p>
 <div class="note admonition">
 <p class="admonition-title">你将构建的内容</p>
@@ -152,7 +152,7 @@
 中的可运行代码在本地（笔记本）对其进行微调。</p>
 </div>
 <section id="id1">
-<h2>准备工作<a class="headerlink" href="#id1" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id1'">¶</a></h2>
+<span id="准备工作"></span><h2>准备工作<a class="headerlink" href="#id1" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id1'">¶</a></h2>
 <ol class="arabic">
 <li><p><strong>一个 Modal 账户 + CLI。</strong> 安装客户端并完成身份验证（这会打开浏览器以创建一个 API token——参见 Modal 的
 <a class="reference external" href="https://modal.com/docs/guide">Getting started</a> 和
@@ -174,7 +174,7 @@
 <code class="docutils literal notranslate"><span class="pre">HF_TOKEN</span></code> 的 <a class="reference external" href="https://modal.com/docs/guide/secrets">Modal Secret</a>，并向启动器传入 <code class="docutils literal notranslate"><span class="pre">--hf-secret</span> <span class="pre">&lt;secret-name&gt;</span></code>。</p>
 </section>
 <section id="id2">
-<h2>第 1 步 —— 配置服务器<a class="headerlink" href="#id2" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id2'">¶</a></h2>
+<span id="第-1-步--配置服务器"></span><h2>第 1 步 —— 配置服务器<a class="headerlink" href="#id2" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id2'">¶</a></h2>
 <p>部署辅助脚本 <a class="reference external" href="https://github.com/agentscope-ai/TuFT/tree/main/deploy/modal/launch.py"><code class="docutils literal notranslate"><span class="pre">deploy/modal/launch.py</span></code></a>
 是<strong>由配置文件驱动</strong>的：你编辑一个标准的 <code class="docutils literal notranslate"><span class="pre">tuft_config.yaml</span></code>（即 <code class="docutils literal notranslate"><span class="pre">tuft</span> <span class="pre">launch</span> <span class="pre">--config</span></code> 所使用的同一个文件）并运行该脚本。Modal 基础设施配置放在一个可选的 <code class="docutils literal notranslate"><span class="pre">modal:</span></code>
 区段中，该区段在服务器看到配置之前会被剥离掉。</p>
@@ -222,7 +222,7 @@
 </div>
 </section>
 <section id="id3">
-<h2>第 2 步 —— 部署到 Modal<a class="headerlink" href="#id3" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id3'">¶</a></h2>
+<span id="第-2-步--部署到-modal"></span><h2>第 2 步 —— 部署到 Modal<a class="headerlink" href="#id3" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id3'">¶</a></h2>
 <p>在<strong>前台</strong>运行启动器，这样当你按下 <code class="docutils literal notranslate"><span class="pre">Ctrl-C</span></code> 时服务器会被自动销毁（终止）：</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><code><span id="line-1">python<span class="w"> </span>deploy/modal/launch.py<span class="w"> </span>--config<span class="w"> </span>yoda_modal.yaml<span class="w"> </span>--foreground
 </span></code></pre></div>
@@ -246,7 +246,7 @@
 （<code class="docutils literal notranslate"><span class="pre">tuft-checkpoints</span></code>），这样你的适配器在容器关闭后仍能保留下来。</p>
 </section>
 <section id="yoda-lora">
-<h2>第 3 步 —— 在本地（笔记本）训练 Yoda LoRA<a class="headerlink" href="#yoda-lora" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#yoda-lora'">¶</a></h2>
+<span id="第-3-步--在本地笔记本训练-yoda-lora"></span><h2>第 3 步 —— 在本地（笔记本）训练 Yoda LoRA<a class="headerlink" href="#yoda-lora" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#yoda-lora'">¶</a></h2>
 <p>训练脚本 <a class="reference external" href="https://github.com/agentscope-ai/TuFT/tree/main/examples/personality_sft/train.py"><code class="docutils literal notranslate"><span class="pre">examples/personality_sft/train.py</span></code></a>
 是一个<strong>客户端</strong>，它通过 Tinker SDK 经由 HTTP 连接到运行中的服务器——只需要 CPU 侧的依赖：</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><code><span id="line-1">pip<span class="w"> </span>install<span class="w"> </span>tinker<span class="w"> </span>transformers
@@ -307,7 +307,7 @@
 </div>
 </section>
 <section id="id4">
-<h2>第 4 步 —— 下载适配器<a class="headerlink" href="#id4" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id4'">¶</a></h2>
+<span id="第-4-步--下载适配器"></span><h2>第 4 步 —— 下载适配器<a class="headerlink" href="#id4" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id4'">¶</a></h2>
 <p>训练会将一个标准的 <a class="reference external" href="https://huggingface.co/docs/peft">PEFT</a> LoRA 适配器写入服务器的 <code class="docutils literal notranslate"><span class="pre">checkpoint_dir</span></code>，在 Modal 上即
 <code class="docutils literal notranslate"><span class="pre">tuft-checkpoints</span></code> <a class="reference external" href="https://modal.com/docs/guide/volumes">Volume</a>。该脚本会打印一个 <code class="docutils literal notranslate"><span class="pre">run_id</span></code>——用它通过
 <a class="reference external" href="https://modal.com/docs/reference/cli/volume"><code class="docutils literal notranslate"><span class="pre">modal</span> <span class="pre">volume</span> <span class="pre">get</span></code></a> 下载适配器：</p>
@@ -327,7 +327,7 @@
 </div>
 </section>
 <section id="id5">
-<h2>第 5 步 —— 销毁（终止）<a class="headerlink" href="#id5" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id5'">¶</a></h2>
+<span id="第-5-步--销毁终止"></span><h2>第 5 步 —— 销毁（终止）<a class="headerlink" href="#id5" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id5'">¶</a></h2>
 <p>如果你是在前台部署的，只需按 <code class="docutils literal notranslate"><span class="pre">Ctrl-C</span></code> 即可。对于分离式部署：</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><code><span id="line-1">python<span class="w"> </span>deploy/modal/launch.py<span class="w"> </span>--down<span class="w"> </span>--name<span class="w"> </span>tuft-yoda
 </span></code></pre></div>
@@ -340,7 +340,7 @@
 </div>
 </section>
 <section id="id6">
-<h2>后续步骤<a class="headerlink" href="#id6" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id6'">¶</a></h2>
+<span id="后续步骤"></span><h2>后续步骤<a class="headerlink" href="#id6" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id6'">¶</a></h2>
 <ul class="simple">
 <li><p>尝试一个更大的模型（例如 <code class="docutils literal notranslate"><span class="pre">Qwen/Qwen3-4B</span></code>），方法是同时更改配置中的两个名称，并将
 <code class="docutils literal notranslate"><span class="pre">modal.gpu</span></code> 设为 <code class="docutils literal notranslate"><span class="pre">H100</span></code>（或传入 <code class="docutils literal notranslate"><span class="pre">--gpu</span> <span class="pre">H100</span></code>）。</p></li>
@@ -375,9 +375,9 @@
 <script src="../_static/documentation_options.js?v=88bc7887"></script>
 <script src="../_static/doctools.js?v=9bcbadda"></script>
 <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
-<script defer="defer" src="../_static/theme.js?v=5db23cf8"></script>
+<script defer="defer" src="../_static/theme.js?v=49cc6205"></script>
 <script src="../_static/translations.js?v=beaddf03"></script>
-<script src="../_static/design-tabs.js?v=f930bc37"></script>
+<script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
 <script src="../_static/custom.js?v=d0898e36"></script>
 </body>
 </html>

@@ -25,10 +25,10 @@
 <meta content="Chat Supervised Fine-Tuning (SFT) | TuFT" property="og:title"/>
 <meta content="Chat Supervised Fine-Tuning (SFT) | TuFT" name="twitter:title"/>
 <link href="../_static/pygments.css?v=03e43079" rel="stylesheet" type="text/css"/>
-<link href="../_static/theme.css?v=d6d7c91b" rel="stylesheet" type="text/css"/>
-<link href="../_static/sphinx-design.min.css?v=95c83b7e" rel="stylesheet" type="text/css"/>
+<link href="../_static/theme.css?v=009055c6" rel="stylesheet" type="text/css"/>
+<link href="../_static/sphinx-design.min.css?v=6a604523" rel="stylesheet" type="text/css"/>
 <link href="../_static/custom.css?v=ad1d39bd" rel="stylesheet" type="text/css"/>
-<link href="../_static/awesome-sphinx-design.css?v=a81faafa" rel="stylesheet" type="text/css"/>
+<link href="../_static/awesome-sphinx-design.css?v=b41b1d54" rel="stylesheet" type="text/css"/>
 <link href="../_static/logo_wo_text.svg" rel="icon"/>
 <link href="../search.html" rel="search" title="Search"/>
 <link href="../genindex.html" rel="index" title="Index"/>
@@ -147,7 +147,7 @@
 <p>This guide demonstrates <strong>supervised fine-tuning (SFT)</strong> on <strong>chat-formatted data</strong> using a <strong>running TuFT server</strong>. Full runnable code is in the <code class="docutils literal notranslate"><span class="pre">examples/chat_sft/chat_sft.ipynb</span></code> notebook. Although this is a general SFT guide, it also documents common issues users may encounter when using TuFT for SFT and provides step-by-step guidance to help them successfully complete an end-to-end run.</p>
 <hr class="docutils"/>
 <section id="what-you-ll-learn">
-<h2>What You’ll Learn<a class="headerlink" href="#what-you-ll-learn" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#what-you-ll-learn'">¶</a></h2>
+<span id="what-youll-learn"></span><h2>What You’ll Learn<a class="headerlink" href="#what-you-ll-learn" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#what-you-ll-learn'">¶</a></h2>
 <ol class="arabic simple">
 <li><p>How to load <strong>chat datasets</strong> from HuggingFace and extract multi-turn <code class="docutils literal notranslate"><span class="pre">messages</span></code></p></li>
 <li><p>How to format conversations using <strong>model chat templates</strong> (<code class="docutils literal notranslate"><span class="pre">apply_chat_template</span></code>)</p></li>
@@ -279,7 +279,7 @@
 <section id="key-concepts">
 <h2>Key Concepts<a class="headerlink" href="#key-concepts" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#key-concepts'">¶</a></h2>
 <section id="chat-formatting-templates">
-<h3>Chat Formatting &amp; Templates<a class="headerlink" href="#chat-formatting-templates" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#chat-formatting-templates'">¶</a></h3>
+<span id="chat-formatting--templates"></span><h3>Chat Formatting &amp; Templates<a class="headerlink" href="#chat-formatting-templates" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#chat-formatting-templates'">¶</a></h3>
 <p>We use the base model’s chat template so the prompt follows the same role/marker format seen during training.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><code><span id="line-1"><span class="n">text</span> <span class="o">=</span> <span class="n">tokenizer</span><span class="o">.</span><span class="n">apply_chat_template</span><span class="p">(</span>
 </span><span id="line-2">    <span class="n">messages</span><span class="p">,</span>
@@ -354,9 +354,7 @@
 </ul>
 <p>TuFT returns per-token log probabilities (<code class="docutils literal notranslate"><span class="pre">logprobs</span></code>). The guide computes <strong>masked Negative Log-Likelihood (NLL)</strong>:</p>
 <div class="math notranslate nohighlight">
-\[
-\mathrm{NLL}=\frac{\sum_{t}\bigl(-\log p(y_t)\bigr)\,w_t}{\sum_{t} w_t}
-\]</div>
+\[\mathrm{NLL}=\frac{\sum_{t}\bigl(-\log p(y_t)\bigr)\,w_t}{\sum_{t} w_t}\]</div>
 <p>Minimal computation:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><code><span id="line-1"><span class="k">def</span><span class="w"> </span><span class="nf">masked_nll</span><span class="p">(</span><span class="n">loss_fn_outputs</span><span class="p">,</span> <span class="n">datums</span><span class="p">):</span>
 </span><span id="line-2">    <span class="n">total_loss</span><span class="p">,</span> <span class="n">total_w</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span>
@@ -374,7 +372,7 @@
 <h2>Parameter Selection<a class="headerlink" href="#parameter-selection" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#parameter-selection'">¶</a></h2>
 <p>This section explains how to choose <code class="docutils literal notranslate"><span class="pre">lora_rank</span></code> and <code class="docutils literal notranslate"><span class="pre">learning_rate</span></code>, and summarizes conclusions from the provided experiment results. This documentation is based on <a class="reference external" href="https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507">Qwen/Qwen3-4B-Instruct-2507</a>.</p>
 <section id="what-do-lora-rank-and-learning-rate-do">
-<h3>What do <code class="docutils literal notranslate"><span class="pre">lora_rank</span></code> and <code class="docutils literal notranslate"><span class="pre">learning_rate</span></code> do?<a class="headerlink" href="#what-do-lora-rank-and-learning-rate-do" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#what-do-lora-rank-and-learning-rate-do'">¶</a></h3>
+<span id="what-do-lora_rank-and-learning_rate-do"></span><h3>What do <code class="docutils literal notranslate"><span class="pre">lora_rank</span></code> and <code class="docutils literal notranslate"><span class="pre">learning_rate</span></code> do?<a class="headerlink" href="#what-do-lora-rank-and-learning-rate-do" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#what-do-lora-rank-and-learning-rate-do'">¶</a></h3>
 <p><strong><code class="docutils literal notranslate"><span class="pre">lora_rank</span></code> (LoRA adapter rank)</strong> controls adapter capacity:</p>
 <ul class="simple">
 <li><p>Higher rank = more trainable params → potentially better fit, more compute/memory, higher overfitting risk</p></li>
@@ -426,9 +424,9 @@
 </section>
 <hr class="docutils"/>
 <section id="q-a">
-<h2>Q&amp;A<a class="headerlink" href="#q-a" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#q-a'">¶</a></h2>
+<span id="qa"></span><h2>Q&amp;A<a class="headerlink" href="#q-a" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#q-a'">¶</a></h2>
 <section id="dataset-download-fails-due-to-network-issues-when-accessing-huggingface-co">
-<h3>(1) Dataset download fails due to network issues when accessing <a class="reference external" href="http://huggingface.co">huggingface.co</a><a class="headerlink" href="#dataset-download-fails-due-to-network-issues-when-accessing-huggingface-co" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#dataset-download-fails-due-to-network-issues-when-accessing-huggingface-co'">¶</a></h3>
+<span id="1-dataset-download-fails-due-to-network-issues-when-accessing-huggingfaceco"></span><h3>(1) Dataset download fails due to network issues when accessing <a class="reference external" href="http://huggingface.co">huggingface.co</a><a class="headerlink" href="#dataset-download-fails-due-to-network-issues-when-accessing-huggingface-co" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#dataset-download-fails-due-to-network-issues-when-accessing-huggingface-co'">¶</a></h3>
 <p>If you see an error like:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><code><span id="line-1"><span class="n">MaxRetryError</span><span class="p">(</span><span class="s1">'HTTPSConnectionPool(host='</span><span class="n">huggingface</span><span class="o">.</span><span class="n">co</span><span class="s1">', port=443): Max retries exceeded ...</span>
 </span><span id="line-2"><span class="p">(</span><span class="n">Caused</span> <span class="n">by</span> <span class="n">NewConnectionError</span><span class="p">(</span><span class="o">...</span> <span class="p">[</span><span class="n">Errno</span> <span class="mi">101</span><span class="p">]</span> <span class="n">Network</span> <span class="ow">is</span> <span class="n">unreachable</span><span class="p">))</span><span class="s1">')</span>
@@ -443,7 +441,7 @@
 </section>
 <hr class="docutils"/>
 <section id="invalid-api-key">
-<h3>(2) <code class="docutils literal notranslate"><span class="pre">invalid</span> <span class="pre">Api_key</span></code><a class="headerlink" href="#invalid-api-key" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#invalid-api-key'">¶</a></h3>
+<span id="2-invalid-api_key"></span><h3>(2) <code class="docutils literal notranslate"><span class="pre">invalid</span> <span class="pre">Api_key</span></code><a class="headerlink" href="#invalid-api-key" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#invalid-api-key'">¶</a></h3>
 <p>In the Tinker SDK, the environment variable <code class="docutils literal notranslate"><span class="pre">TINKER_API_KEY</span></code> takes precedence over the <code class="docutils literal notranslate"><span class="pre">api_key=</span></code> argument passed here:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><code><span id="line-1"><span class="n">service_client</span> <span class="o">=</span> <span class="n">tinker</span><span class="o">.</span><span class="n">ServiceClient</span><span class="p">(</span><span class="n">base_url</span><span class="o">=</span><span class="n">TINKER_BASE_URL</span><span class="p">,</span> <span class="n">api_key</span><span class="o">=</span><span class="n">TINKER_API_KEY</span><span class="p">)</span>
 </span></code></pre></div>
@@ -455,7 +453,7 @@
 </section>
 <hr class="docutils"/>
 <section id="jupyter-warning-tqdmwarning-iprogress-not-found">
-<h3>(3) Jupyter warning: <code class="docutils literal notranslate"><span class="pre">TqdmWarning:</span> <span class="pre">IProgress</span> <span class="pre">not</span> <span class="pre">found...</span></code><a class="headerlink" href="#jupyter-warning-tqdmwarning-iprogress-not-found" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#jupyter-warning-tqdmwarning-iprogress-not-found'">¶</a></h3>
+<span id="3-jupyter-warning-tqdmwarning-iprogress-not-found"></span><h3>(3) Jupyter warning: <code class="docutils literal notranslate"><span class="pre">TqdmWarning:</span> <span class="pre">IProgress</span> <span class="pre">not</span> <span class="pre">found...</span></code><a class="headerlink" href="#jupyter-warning-tqdmwarning-iprogress-not-found" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#jupyter-warning-tqdmwarning-iprogress-not-found'">¶</a></h3>
 <p>If you see:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><code><span id="line-1"><span class="n">TqdmWarning</span><span class="p">:</span> <span class="n">IProgress</span> <span class="ow">not</span> <span class="n">found</span><span class="o">.</span> <span class="n">Please</span> <span class="n">update</span> <span class="n">jupyter</span> <span class="ow">and</span> <span class="n">ipywidgets</span><span class="o">.</span>
 </span></code></pre></div>
@@ -473,7 +471,7 @@ Use the standard <code class="docutils literal notranslate"><span class="pre">tq
 </section>
 <hr class="docutils"/>
 <section id="oom-or-slow-training">
-<h3>(4) OOM or slow training<a class="headerlink" href="#oom-or-slow-training" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#oom-or-slow-training'">¶</a></h3>
+<span id="4-oom-or-slow-training"></span><h3>(4) OOM or slow training<a class="headerlink" href="#oom-or-slow-training" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#oom-or-slow-training'">¶</a></h3>
 <p>If you run into out-of-memory (OOM) errors or training is too slow, reduce one or more of:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">MAX_LENGTH</span></code></p></li>
@@ -483,7 +481,7 @@ Use the standard <code class="docutils literal notranslate"><span class="pre">tq
 <p>In most cases, lowering <code class="docutils literal notranslate"><span class="pre">MAX_LENGTH</span></code> gives the biggest memory/speed improvement, followed by <code class="docutils literal notranslate"><span class="pre">BATCH_SIZE</span></code>, then <code class="docutils literal notranslate"><span class="pre">LORA_RANK</span></code>.</p>
 </section>
 <section id="add-a-virtual-environment-to-jupyter-register-a-new-kernel">
-<h3>(5) Add a virtual environment to Jupyter (register a new kernel)<a class="headerlink" href="#add-a-virtual-environment-to-jupyter-register-a-new-kernel" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#add-a-virtual-environment-to-jupyter-register-a-new-kernel'">¶</a></h3>
+<span id="5-add-a-virtual-environment-to-jupyter-register-a-new-kernel"></span><h3>(5) Add a virtual environment to Jupyter (register a new kernel)<a class="headerlink" href="#add-a-virtual-environment-to-jupyter-register-a-new-kernel" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#add-a-virtual-environment-to-jupyter-register-a-new-kernel'">¶</a></h3>
 <p>If you’re working on a remote server, it’s often convenient to add your existing virtual environment (virtualenv/venv) as a selectable Jupyter kernel.</p>
 <ol class="arabic simple">
 <li><p><strong>Activate the virtual environment</strong></p></li>
@@ -560,8 +558,8 @@ Use the standard <code class="docutils literal notranslate"><span class="pre">tq
 <script src="../_static/documentation_options.js?v=000c92bf"></script>
 <script src="../_static/doctools.js?v=9bcbadda"></script>
 <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
-<script defer="defer" src="../_static/theme.js?v=5db23cf8"></script>
-<script src="../_static/design-tabs.js?v=f930bc37"></script>
+<script defer="defer" src="../_static/theme.js?v=49cc6205"></script>
+<script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
 <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
 <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 <script src="../_static/custom.js?v=d0898e36"></script>

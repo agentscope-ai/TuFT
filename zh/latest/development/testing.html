@@ -25,10 +25,10 @@
 <meta content="测试指南 | TuFT" property="og:title"/>
 <meta content="测试指南 | TuFT" name="twitter:title"/>
 <link href="../_static/pygments.css?v=03e43079" rel="stylesheet" type="text/css"/>
-<link href="../_static/theme.css?v=d6d7c91b" rel="stylesheet" type="text/css"/>
-<link href="../_static/sphinx-design.min.css?v=95c83b7e" rel="stylesheet" type="text/css"/>
+<link href="../_static/theme.css?v=009055c6" rel="stylesheet" type="text/css"/>
+<link href="../_static/sphinx-design.min.css?v=6a604523" rel="stylesheet" type="text/css"/>
 <link href="../_static/custom.css?v=ad1d39bd" rel="stylesheet" type="text/css"/>
-<link href="../_static/awesome-sphinx-design.css?v=a81faafa" rel="stylesheet" type="text/css"/>
+<link href="../_static/awesome-sphinx-design.css?v=b41b1d54" rel="stylesheet" type="text/css"/>
 <link href="../_static/logo_wo_text.svg" rel="icon"/>
 <link href="../search.html" rel="search" title="搜索"/>
 <link href="../genindex.html" rel="index" title="索引"/>
@@ -142,10 +142,10 @@
 </nav>
 <div id="content" role="main">
 <section class="tex2jax_ignore mathjax_ignore" id="id1">
-<h1>测试指南<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h1>
+<span id="测试指南"></span><h1>测试指南<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h1>
 <p>TuFT 支持在 CPU 和 GPU 设备上运行测试。测试套件包括单元测试、集成测试和持久化测试。以下是编写和运行测试的说明。</p>
 <section id="id2">
-<h2>快速开始<a class="headerlink" href="#id2" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id2'">¶</a></h2>
+<span id="快速开始"></span><h2>快速开始<a class="headerlink" href="#id2" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id2'">¶</a></h2>
 <p>运行所有测试（CPU 模式，无 GPU 测试）：</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><code><span id="line-1">uv<span class="w"> </span>run<span class="w"> </span>pytest
 </span></code></pre></div>
@@ -160,7 +160,7 @@
 </div>
 </section>
 <section id="id3">
-<h2>测试配置<a class="headerlink" href="#id3" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id3'">¶</a></h2>
+<span id="测试配置"></span><h2>测试配置<a class="headerlink" href="#id3" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id3'">¶</a></h2>
 <p>测试配置定义在 <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> 的 <code class="docutils literal notranslate"><span class="pre">[tool.pytest.ini_options]</span></code> 下：</p>
 <ul class="simple">
 <li><p><strong>测试路径</strong>：<code class="docutils literal notranslate"><span class="pre">tests/</span></code></p></li>
@@ -175,14 +175,14 @@
 </ul>
 </section>
 <section id="cpu">
-<h2>在 CPU 上运行测试<a class="headerlink" href="#cpu" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#cpu'">¶</a></h2>
+<span id="在-cpu-上运行测试"></span><h2>在 CPU 上运行测试<a class="headerlink" href="#cpu" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#cpu'">¶</a></h2>
 <p>在 CPU 设备上运行测试不需要特殊配置。只需运行 pytest：</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><code><span id="line-1">uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>tests<span class="w"> </span>-v<span class="w"> </span>-s
 </span></code></pre></div>
 </div>
 <p>当未指定 <code class="docutils literal notranslate"><span class="pre">--gpu</span></code> 时，<code class="docutils literal notranslate"><span class="pre">conftest.py</span></code> 自动设置环境变量 <code class="docutils literal notranslate"><span class="pre">TUFT_CPU_TEST=1</span></code>，这会配置后端在测试期间使用 CPU 兼容的实现。带有 <code class="docutils literal notranslate"><span class="pre">@pytest.mark.gpu</span></code> 标记的测试会自动跳过。</p>
 <section id="id4">
-<h3>跳过集成测试<a class="headerlink" href="#id4" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id4'">¶</a></h3>
+<span id="跳过集成测试"></span><h3>跳过集成测试<a class="headerlink" href="#id4" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id4'">¶</a></h3>
 <p>集成测试可能运行时间较长。要跳过它们：</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><code><span id="line-1">uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>-m<span class="w"> </span><span class="s2">"not integration"</span>
 </span></code></pre></div>
@@ -190,7 +190,7 @@
 </section>
 </section>
 <section id="gpu">
-<h2>在 GPU 上运行测试<a class="headerlink" href="#gpu" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#gpu'">¶</a></h2>
+<span id="在-gpu-上运行测试"></span><h2>在 GPU 上运行测试<a class="headerlink" href="#gpu" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#gpu'">¶</a></h2>
 <p>要编写在 GPU 设备上运行的测试，使用 <code class="docutils literal notranslate"><span class="pre">@pytest.mark.gpu</span></code> 装饰器：</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><code><span id="line-1"><span class="kn">import</span><span class="w"> </span><span class="nn">pytest</span>
 </span><span id="line-2">
@@ -214,14 +214,14 @@
 <p>这将执行所有测试，包括带有 <code class="docutils literal notranslate"><span class="pre">@pytest.mark.gpu</span></code> 标记的测试，在 GPU 设备上运行。</p>
 </section>
 <section id="id5">
-<h2>持久化测试<a class="headerlink" href="#id5" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id5'">¶</a></h2>
+<span id="持久化测试"></span><h2>持久化测试<a class="headerlink" href="#id5" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id5'">¶</a></h2>
 <p>TuFT 测试通过 Redis 或 FileRedis 支持持久化。默认情况下，所有测试都<strong>启用</strong>持久化：</p>
 <ul class="simple">
 <li><p><strong>外部 Redis</strong>：如果设置了 <code class="docutils literal notranslate"><span class="pre">TEST_REDIS_URL</span></code> 环境变量且 Redis 可用，测试使用外部 Redis 服务器</p></li>
 <li><p><strong>FileRedis 回退</strong>：如果 Redis 不可用，测试自动回退到 FileRedis（基于文件的存储），每个测试使用唯一的临时文件</p></li>
 </ul>
 <section id="redis">
-<h3>使用外部 Redis 进行测试<a class="headerlink" href="#redis" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#redis'">¶</a></h3>
+<span id="使用外部-redis-进行测试"></span><h3>使用外部 Redis 进行测试<a class="headerlink" href="#redis" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#redis'">¶</a></h3>
 <p>要使用外部 Redis 服务器运行测试：</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><code><span id="line-1"><span class="c1"># 启动 Redis（使用 Docker 的示例）</span>
 </span><span id="line-2">docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span>--name<span class="w"> </span>tuft-test-redis<span class="w"> </span>-p<span class="w"> </span><span class="m">6379</span>:6379<span class="w"> </span>redis:7-alpine
@@ -234,14 +234,14 @@
 <p>测试套件默认使用数据库 15 以避免与其他 Redis 使用冲突。</p>
 </section>
 <section id="id6">
-<h3>在测试中禁用持久化<a class="headerlink" href="#id6" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id6'">¶</a></h3>
+<span id="在测试中禁用持久化"></span><h3>在测试中禁用持久化<a class="headerlink" href="#id6" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id6'">¶</a></h3>
 <p>要完全禁用持久化：</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><code><span id="line-1">uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>--no-persistence
 </span></code></pre></div>
 </div>
 </section>
 <section id="id7">
-<h3>编写持久化测试<a class="headerlink" href="#id7" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id7'">¶</a></h3>
+<span id="编写持久化测试"></span><h3>编写持久化测试<a class="headerlink" href="#id7" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id7'">¶</a></h3>
 <p>测试通过 <code class="docutils literal notranslate"><span class="pre">configure_persistence</span></code> fixture 自动配置持久化。对于需要显式持久化控制的测试，使用 <code class="docutils literal notranslate"><span class="pre">enable_persistence</span></code> fixture：</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><code><span id="line-1"><span class="k">def</span><span class="w"> </span><span class="nf">test_with_persistence</span><span class="p">(</span><span class="n">enable_persistence</span><span class="p">):</span>
 </span><span id="line-2">    <span class="c1"># 此测试在启用持久化的情况下运行</span>
@@ -251,10 +251,10 @@
 </section>
 </section>
 <section id="id8">
-<h2>持续集成<a class="headerlink" href="#id8" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id8'">¶</a></h2>
+<span id="持续集成"></span><h2>持续集成<a class="headerlink" href="#id8" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id8'">¶</a></h2>
 <p>测试套件在 CI 中以不同配置运行：</p>
 <section id="cpu-checks-yml">
-<h3>CPU 测试（checks.yml）<a class="headerlink" href="#cpu-checks-yml" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#cpu-checks-yml'">¶</a></h3>
+<span id="cpu-测试checksyml"></span><h3>CPU 测试（checks.yml）<a class="headerlink" href="#cpu-checks-yml" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#cpu-checks-yml'">¶</a></h3>
 <p>在每次 push 和 pull request 时运行：</p>
 <ul class="simple">
 <li><p>Python 版本：3.11、3.12、3.13</p></li>
@@ -267,7 +267,7 @@
 </div>
 </section>
 <section id="gpu-unittest-yml">
-<h3>GPU 测试（unittest.yml）<a class="headerlink" href="#gpu-unittest-yml" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#gpu-unittest-yml'">¶</a></h3>
+<span id="gpu-测试unittestyml"></span><h3>GPU 测试（unittest.yml）<a class="headerlink" href="#gpu-unittest-yml" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#gpu-unittest-yml'">¶</a></h3>
 <p>通过 pull request 上的 <code class="docutils literal notranslate"><span class="pre">/unittest</span></code> 评论触发（针对协作者/成员）：</p>
 <ul class="simple">
 <li><p>在自托管的 GPU runner 上运行</p></li>
@@ -280,9 +280,9 @@
 </section>
 </section>
 <section id="fixture">
-<h2>测试标记和 Fixture<a class="headerlink" href="#fixture" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#fixture'">¶</a></h2>
+<span id="测试标记和-fixture"></span><h2>测试标记和 Fixture<a class="headerlink" href="#fixture" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#fixture'">¶</a></h2>
 <section id="id9">
-<h3>标记<a class="headerlink" href="#id9" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id9'">¶</a></h3>
+<span id="标记"></span><h3>标记<a class="headerlink" href="#id9" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id9'">¶</a></h3>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">@pytest.mark.gpu</span></code>：标记测试为需要 GPU 硬件</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">@pytest.mark.integration</span></code>：标记测试为集成测试</p></li>
@@ -299,9 +299,9 @@
 </section>
 </section>
 <section id="id11">
-<h2>编写测试<a class="headerlink" href="#id11" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id11'">¶</a></h2>
+<span id="编写测试"></span><h2>编写测试<a class="headerlink" href="#id11" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id11'">¶</a></h2>
 <section id="id12">
-<h3>基本测试结构<a class="headerlink" href="#id12" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id12'">¶</a></h3>
+<span id="基本测试结构"></span><h3>基本测试结构<a class="headerlink" href="#id12" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id12'">¶</a></h3>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><code><span id="line-1"><span class="k">def</span><span class="w"> </span><span class="nf">test_example</span><span class="p">():</span>
 </span><span id="line-2">    <span class="c1"># 您的测试代码</span>
 </span><span id="line-3">    <span class="k">assert</span> <span class="kc">True</span>
@@ -309,7 +309,7 @@
 </div>
 </section>
 <section id="id13">
-<h3>GPU 测试<a class="headerlink" href="#id13" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id13'">¶</a></h3>
+<span id="gpu-测试"></span><h3>GPU 测试<a class="headerlink" href="#id13" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id13'">¶</a></h3>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><code><span id="line-1"><span class="kn">import</span><span class="w"> </span><span class="nn">pytest</span>
 </span><span id="line-2">
 </span><span id="line-3"><span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">gpu</span>
@@ -320,7 +320,7 @@
 </div>
 </section>
 <section id="id14">
-<h3>集成测试<a class="headerlink" href="#id14" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id14'">¶</a></h3>
+<span id="集成测试"></span><h3>集成测试<a class="headerlink" href="#id14" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id14'">¶</a></h3>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><code><span id="line-1"><span class="kn">import</span><span class="w"> </span><span class="nn">pytest</span>
 </span><span id="line-2">
 </span><span id="line-3"><span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">integration</span>
@@ -331,7 +331,7 @@
 </div>
 </section>
 <section id="id15">
-<h3>异步测试<a class="headerlink" href="#id15" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id15'">¶</a></h3>
+<span id="异步测试"></span><h3>异步测试<a class="headerlink" href="#id15" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id15'">¶</a></h3>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><code><span id="line-1"><span class="kn">import</span><span class="w"> </span><span class="nn">pytest</span>
 </span><span id="line-2">
 </span><span id="line-3"><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">test_async_function</span><span class="p">():</span>
@@ -342,7 +342,7 @@
 </section>
 </section>
 <section id="id16">
-<h2>常用测试命令<a class="headerlink" href="#id16" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id16'">¶</a></h2>
+<span id="常用测试命令"></span><h2>常用测试命令<a class="headerlink" href="#id16" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id16'">¶</a></h2>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><code><span id="line-1"><span class="c1"># 运行所有测试</span>
 </span><span id="line-2">uv<span class="w"> </span>run<span class="w"> </span>pytest
 </span><span id="line-3">
@@ -431,9 +431,9 @@
 <script src="../_static/documentation_options.js?v=88bc7887"></script>
 <script src="../_static/doctools.js?v=9bcbadda"></script>
 <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
-<script defer="defer" src="../_static/theme.js?v=5db23cf8"></script>
+<script defer="defer" src="../_static/theme.js?v=49cc6205"></script>
 <script src="../_static/translations.js?v=beaddf03"></script>
-<script src="../_static/design-tabs.js?v=f930bc37"></script>
+<script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
 <script src="../_static/custom.js?v=d0898e36"></script>
 </body>
 </html>

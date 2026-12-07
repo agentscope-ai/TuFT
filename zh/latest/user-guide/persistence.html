@@ -25,10 +25,10 @@
 <meta content="持久化 | TuFT" property="og:title"/>
 <meta content="持久化 | TuFT" name="twitter:title"/>
 <link href="../_static/pygments.css?v=03e43079" rel="stylesheet" type="text/css"/>
-<link href="../_static/theme.css?v=d6d7c91b" rel="stylesheet" type="text/css"/>
-<link href="../_static/sphinx-design.min.css?v=95c83b7e" rel="stylesheet" type="text/css"/>
+<link href="../_static/theme.css?v=009055c6" rel="stylesheet" type="text/css"/>
+<link href="../_static/sphinx-design.min.css?v=6a604523" rel="stylesheet" type="text/css"/>
 <link href="../_static/custom.css?v=ad1d39bd" rel="stylesheet" type="text/css"/>
-<link href="../_static/awesome-sphinx-design.css?v=a81faafa" rel="stylesheet" type="text/css"/>
+<link href="../_static/awesome-sphinx-design.css?v=b41b1d54" rel="stylesheet" type="text/css"/>
 <link href="../_static/logo_wo_text.svg" rel="icon"/>
 <link href="../search.html" rel="search" title="搜索"/>
 <link href="../genindex.html" rel="index" title="索引"/>
@@ -143,7 +143,7 @@
 </nav>
 <div id="content" role="main">
 <section class="tex2jax_ignore mathjax_ignore" id="id1">
-<h1>持久化<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h1>
+<span id="持久化"></span><h1>持久化<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h1>
 <p>TuFT 支持<strong>可选的持久化</strong>来保存服务器状态。启用后，TuFT 可以在服务器重启后恢复关键的运行时元数据（会话、训练运行、推理会话、future），然后<strong>从磁盘上的检查点重建模型运行时状态</strong>。</p>
 <p>本文档分为两部分：</p>
 <ul class="simple">
@@ -152,9 +152,9 @@
 </ul>
 <hr class="docutils"/>
 <section id="id2">
-<h2>目录<a class="headerlink" href="#id2" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id2'">¶</a></h2>
+<span id="目录"></span><h2>目录<a class="headerlink" href="#id2" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id2'">¶</a></h2>
 <section id="id3">
-<h3>第一部分：用户指南<a class="headerlink" href="#id3" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id3'">¶</a></h3>
+<span id="第一部分用户指南"></span><h3>第一部分：用户指南<a class="headerlink" href="#id3" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id3'">¶</a></h3>
 <ul class="simple">
 <li><p><a class="reference internal" href="#id6">快速开始</a></p></li>
 <li><p><a class="reference internal" href="#id9">配置选项</a></p></li>
@@ -165,7 +165,7 @@
 </ul>
 </section>
 <section id="id4">
-<h3>第二部分：设计与内部实现<a class="headerlink" href="#id4" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id4'">¶</a></h3>
+<span id="第二部分设计与内部实现"></span><h3>第二部分：设计与内部实现<a class="headerlink" href="#id4" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id4'">¶</a></h3>
 <ul class="simple">
 <li><p><a class="reference internal" href="#id20">目标和非目标</a></p></li>
 <li><p><a class="reference internal" href="#id23">Redis 键设计</a></p></li>
@@ -176,19 +176,19 @@
 </section>
 <hr class="docutils"/>
 <section id="id5">
-<h2>第一部分：用户指南<a class="headerlink" href="#id5" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id5'">¶</a></h2>
+<span id="第一部分用户指南-1"></span><h2>第一部分：用户指南<a class="headerlink" href="#id5" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id5'">¶</a></h2>
 </section>
 <hr class="docutils"/>
 <section id="id6">
-<h2>快速开始<a class="headerlink" href="#id6" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id6'">¶</a></h2>
+<span id="快速开始"></span><h2>快速开始<a class="headerlink" href="#id6" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id6'">¶</a></h2>
 <section id="id7">
-<h3>安装可选依赖<a class="headerlink" href="#id7" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id7'">¶</a></h3>
+<span id="安装可选依赖"></span><h3>安装可选依赖<a class="headerlink" href="#id7" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id7'">¶</a></h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><code><span id="line-1">uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"tuft[persistence]&gt;=0.1.8"</span>
 </span></code></pre></div>
 </div>
 </section>
 <section id="id8">
-<h3>启用持久化<a class="headerlink" href="#id8" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id8'">¶</a></h3>
+<span id="启用持久化"></span><h3>启用持久化<a class="headerlink" href="#id8" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id8'">¶</a></h3>
 <p>在 <code class="docutils literal notranslate"><span class="pre">tuft_config.yaml</span></code> 中添加 <code class="docutils literal notranslate"><span class="pre">persistence</span></code> 部分：</p>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><code><span id="line-1"><span class="nt">persistence</span><span class="p">:</span>
 </span><span id="line-2"><span class="w">  </span><span class="nt">mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">REDIS</span>
@@ -207,7 +207,7 @@
 </section>
 <hr class="docutils"/>
 <section id="id9">
-<h2>配置选项<a class="headerlink" href="#id9" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id9'">¶</a></h2>
+<span id="配置选项"></span><h2>配置选项<a class="headerlink" href="#id9" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id9'">¶</a></h2>
 <p>持久化通过 <code class="docutils literal notranslate"><span class="pre">tuft_config.yaml</span></code> 配置文件中的 <code class="docutils literal notranslate"><span class="pre">persistence</span></code> 部分进行配置。可用的选项如下：</p>
 <table class="docutils align-default">
 <thead>
@@ -251,7 +251,7 @@
 </tbody>
 </table>
 <section id="id10">
-<h3>完整配置示例<a class="headerlink" href="#id10" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id10'">¶</a></h3>
+<span id="完整配置示例"></span><h3>完整配置示例<a class="headerlink" href="#id10" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id10'">¶</a></h3>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><code><span id="line-1"><span class="nt">persistence</span><span class="p">:</span>
 </span><span id="line-2"><span class="w">  </span><span class="nt">mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">REDIS</span>
 </span><span id="line-3"><span class="w">  </span><span class="nt">redis_url</span><span class="p">:</span><span class="w"> </span><span class="s">"redis://localhost:6379/0"</span>
@@ -266,7 +266,7 @@
 </section>
 <hr class="docutils"/>
 <section id="id11">
-<h2>持久化后端<a class="headerlink" href="#id11" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id11'">¶</a></h2>
+<span id="持久化后端"></span><h2>持久化后端<a class="headerlink" href="#id11" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id11'">¶</a></h2>
 <p>TuFT 通过 <code class="docutils literal notranslate"><span class="pre">persistence.mode</span></code> 暴露三种模式：</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">DISABLE</span></code>：仅内存；重启时一切丢失。</p></li>
@@ -277,7 +277,7 @@
 </section>
 <hr class="docutils"/>
 <section id="id12">
-<h2>持久化的内容<a class="headerlink" href="#id12" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id12'">¶</a></h2>
+<span id="持久化的内容"></span><h2>持久化的内容<a class="headerlink" href="#id12" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id12'">¶</a></h2>
 <p>TuFT 在变更发生时增量持久化<strong>主要服务器子系统的元数据</strong>。具体包括以下子系统的状态：</p>
 <ul class="simple">
 <li><p><strong>会话</strong>（<code class="docutils literal notranslate"><span class="pre">SessionManager</span></code>）</p>
@@ -316,9 +316,9 @@
 </section>
 <hr class="docutils"/>
 <section id="id13">
-<h2>操作工作流<a class="headerlink" href="#id13" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id13'">¶</a></h2>
+<span id="操作工作流"></span><h2>操作工作流<a class="headerlink" href="#id13" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id13'">¶</a></h2>
 <section id="id14">
-<h3>清除持久化状态<a class="headerlink" href="#id14" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id14'">¶</a></h3>
+<span id="清除持久化状态"></span><h3>清除持久化状态<a class="headerlink" href="#id14" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id14'">¶</a></h3>
 <p>如果您有意更改了配置并想重新开始，清除持久化数据：</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><code><span id="line-1">tuft<span class="w"> </span>clear<span class="w"> </span>persistence<span class="w"> </span>--config<span class="w"> </span>/path/to/tuft_config.yaml
 </span></code></pre></div>
@@ -326,7 +326,7 @@
 <p>这会删除配置的 <code class="docutils literal notranslate"><span class="pre">namespace</span></code> 下的键。它<strong>不会</strong>删除磁盘上的检查点文件。</p>
 </section>
 <section id="id15">
-<h3>安全更改配置<a class="headerlink" href="#id15" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id15'">¶</a></h3>
+<span id="安全更改配置"></span><h3>安全更改配置<a class="headerlink" href="#id15" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id15'">¶</a></h3>
 <p>更改任何影响恢复安全的字段时的推荐工作流：</p>
 <ul class="simple">
 <li><p>使用<strong>新命名空间</strong>部署，或</p></li>
@@ -349,9 +349,9 @@
 </section>
 <hr class="docutils"/>
 <section id="id16">
-<h2>故障排除<a class="headerlink" href="#id16" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id16'">¶</a></h2>
+<span id="故障排除"></span><h2>故障排除<a class="headerlink" href="#id16" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id16'">¶</a></h2>
 <section id="id17">
-<h3>启动失败并显示"配置不匹配"<a class="headerlink" href="#id17" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id17'">¶</a></h3>
+<span id="启动失败并显示配置不匹配"></span><h3>启动失败并显示"配置不匹配"<a class="headerlink" href="#id17" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id17'">¶</a></h3>
 <ul class="simple">
 <li><p><strong>原因</strong>：您使用签名与同一命名空间中存储的签名不同的配置重启了 TuFT。</p></li>
 <li><p><strong>解决方法</strong>：</p>
@@ -364,23 +364,23 @@
 </ul>
 </section>
 <section id="id18">
-<h3>重启后某些结果标记为失败<a class="headerlink" href="#id18" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id18'">¶</a></h3>
+<span id="重启后某些结果标记为失败"></span><h3>重启后某些结果标记为失败<a class="headerlink" href="#id18" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id18'">¶</a></h3>
 <p>如果这些 future 是在最新恢复的检查点<strong>之后</strong>创建的（或当不存在检查点时），这是预期的。从客户端重新运行这些操作。</p>
 </section>
 <section id="redis">
-<h3>Redis 无限增长<a class="headerlink" href="#redis" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#redis'">¶</a></h3>
+<span id="redis-无限增长"></span><h3>Redis 无限增长<a class="headerlink" href="#redis" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#redis'">¶</a></h3>
 <p>长期记录（会话、训练运行、推理会话、检查点元数据）不会过期。Future 会按配置的 <code class="docutils literal notranslate"><span class="pre">future_ttl_seconds</span></code>（默认：1 天）过期。您还应该为每个部署设置命名空间并清除未使用的命名空间。</p>
 </section>
 </section>
 <hr class="docutils"/>
 <section id="id19">
-<h2>第二部分：设计与内部实现<a class="headerlink" href="#id19" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id19'">¶</a></h2>
+<span id="第二部分设计与内部实现-1"></span><h2>第二部分：设计与内部实现<a class="headerlink" href="#id19" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id19'">¶</a></h2>
 </section>
 <hr class="docutils"/>
 <section id="id20">
-<h2>目标和非目标<a class="headerlink" href="#id20" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id20'">¶</a></h2>
+<span id="目标和非目标"></span><h2>目标和非目标<a class="headerlink" href="#id20" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id20'">¶</a></h2>
 <section id="id21">
-<h3>目标<a class="headerlink" href="#id21" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id21'">¶</a></h3>
+<span id="目标"></span><h3>目标<a class="headerlink" href="#id21" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id21'">¶</a></h3>
 <ul class="simple">
 <li><p><strong>崩溃/重启恢复</strong>服务器状态元数据，使用户可以：</p>
 <ul>
@@ -393,7 +393,7 @@
 </ul>
 </section>
 <section id="id22">
-<h3>非目标<a class="headerlink" href="#id22" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id22'">¶</a></h3>
+<span id="非目标"></span><h3>非目标<a class="headerlink" href="#id22" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id22'">¶</a></h3>
 <ul class="simple">
 <li><p>持久化<strong>不会</strong>快照实时 GPU 内存/进行中的模型执行状态。</p></li>
 <li><p>TuFT <strong>不会</strong>在崩溃后重新运行待处理任务。待处理工作被视为不安全，必须重试。</p></li>
@@ -403,7 +403,7 @@
 </section>
 <hr class="docutils"/>
 <section id="id23">
-<h2>Redis 键设计<a class="headerlink" href="#id23" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id23'">¶</a></h2>
+<span id="redis-键设计"></span><h2>Redis 键设计<a class="headerlink" href="#id23" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id23'">¶</a></h2>
 <p>所有键都以可配置的 <code class="docutils literal notranslate"><span class="pre">namespace</span></code>（默认：<code class="docutils literal notranslate"><span class="pre">persistence-tuft-server</span></code>）为前缀，使用 <code class="docutils literal notranslate"><span class="pre">::</span></code> 作为分隔符：</p>
 <ul class="simple">
 <li><p>顶级记录：
@@ -415,7 +415,7 @@
 <div><p>注意：为避免歧义，部分中的任何字面 <code class="docutils literal notranslate"><span class="pre">::</span></code> 在内部被转义。</p>
 </div></blockquote>
 <section id="id24">
-<h3>键族（高层）<a class="headerlink" href="#id24" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id24'">¶</a></h3>
+<span id="键族高层"></span><h3>键族（高层）<a class="headerlink" href="#id24" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id24'">¶</a></h3>
 <p>使用默认命名空间，TuFT 使用这些主要键族：</p>
 <ul class="simple">
 <li><p><strong>会话</strong>
@@ -437,15 +437,15 @@
 </section>
 <hr class="docutils"/>
 <section id="id25">
-<h2>启动恢复语义<a class="headerlink" href="#id25" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id25'">¶</a></h2>
+<span id="启动恢复语义"></span><h2>启动恢复语义<a class="headerlink" href="#id25" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id25'">¶</a></h2>
 <p>恢复有<strong>一个预检步骤</strong>加上<strong>两个恢复阶段</strong>：</p>
 <section id="id26">
-<h3>阶段 0：配置验证（服务器启动前）<a class="headerlink" href="#id26" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id26'">¶</a></h3>
+<span id="阶段-0配置验证服务器启动前"></span><h3>阶段 0：配置验证（服务器启动前）<a class="headerlink" href="#id26" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id26'">¶</a></h3>
 <p>当启用持久化时，TuFT 在启动服务器<strong>之前</strong>验证当前的 <code class="docutils literal notranslate"><span class="pre">AppConfig</span></code> 与存储的配置签名。这旨在防止重启时使用新的不兼容配置静默解释旧状态。</p>
 <p>如果检测到不匹配，TuFT 会中止启动并显示致命错误和差异。</p>
 </section>
 <section id="id27">
-<h3>阶段 1：从持久化后端恢复到内存（控制器构建）<a class="headerlink" href="#id27" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id27'">¶</a></h3>
+<span id="阶段-1从持久化后端恢复到内存控制器构建"></span><h3>阶段 1：从持久化后端恢复到内存（控制器构建）<a class="headerlink" href="#id27" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id27'">¶</a></h3>
 <p>在进程启动时，这些组件通过扫描其键前缀并反序列化记录来恢复其内存注册表：</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">SessionManager</span></code> 恢复会话。</p></li>
@@ -469,7 +469,7 @@
 <p>在阶段 1 结束时，TuFT 已恢复<em>元数据</em>，但模型运行时状态（GPU 内存中的适配器/权重）尚未重建。</p>
 </section>
 <section id="id28">
-<h3>阶段 2：基于检查点的恢复（异步初始化）<a class="headerlink" href="#id28" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id28'">¶</a></h3>
+<span id="阶段-2基于检查点的恢复异步初始化"></span><h3>阶段 2：基于检查点的恢复（异步初始化）<a class="headerlink" href="#id28" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id28'">¶</a></h3>
 <p>在控制器恢复后，TuFT 执行基于检查点的恢复：</p>
 <ul class="simple">
 <li><p>对于每个未损坏且有可用后端的训练运行：</p>
@@ -497,10 +497,10 @@
 </section>
 <hr class="docutils"/>
 <section id="id29">
-<h2>安全检查<a class="headerlink" href="#id29" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id29'">¶</a></h2>
+<span id="安全检查"></span><h2>安全检查<a class="headerlink" href="#id29" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id29'">¶</a></h2>
 <p>TuFT 包含重启安全检查，以防止配置在重启之间更改时的静默损坏。</p>
 <section id="id30">
-<h3>配置签名验证（重启安全）<a class="headerlink" href="#id30" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id30'">¶</a></h3>
+<span id="配置签名验证重启安全"></span><h3>配置签名验证（重启安全）<a class="headerlink" href="#id30" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id30'">¶</a></h3>
 <p>TuFT 存储从 <code class="docutils literal notranslate"><span class="pre">AppConfig.get_config_for_persistence()</span></code> 派生的 <code class="docutils literal notranslate"><span class="pre">ConfigSignature</span></code>（特别排除持久化配置本身）。</p>
 <p>启动时，TuFT 比较选定的字段（默认：<code class="docutils literal notranslate"><span class="pre">SUPPORTED_MODELS</span></code>），并可配置为检查额外字段：</p>
 <ul class="simple">
@@ -582,9 +582,9 @@
 <script src="../_static/documentation_options.js?v=88bc7887"></script>
 <script src="../_static/doctools.js?v=9bcbadda"></script>
 <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
-<script defer="defer" src="../_static/theme.js?v=5db23cf8"></script>
+<script defer="defer" src="../_static/theme.js?v=49cc6205"></script>
 <script src="../_static/translations.js?v=beaddf03"></script>
-<script src="../_static/design-tabs.js?v=f930bc37"></script>
+<script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
 <script src="../_static/custom.js?v=d0898e36"></script>
 </body>
 </html>

@@ -25,10 +25,10 @@
 <meta content="在 Lambda Cloud 上部署 | TuFT" property="og:title"/>
 <meta content="在 Lambda Cloud 上部署 | TuFT" name="twitter:title"/>
 <link href="../_static/pygments.css?v=03e43079" rel="stylesheet" type="text/css"/>
-<link href="../_static/theme.css?v=d6d7c91b" rel="stylesheet" type="text/css"/>
-<link href="../_static/sphinx-design.min.css?v=95c83b7e" rel="stylesheet" type="text/css"/>
+<link href="../_static/theme.css?v=009055c6" rel="stylesheet" type="text/css"/>
+<link href="../_static/sphinx-design.min.css?v=6a604523" rel="stylesheet" type="text/css"/>
 <link href="../_static/custom.css?v=ad1d39bd" rel="stylesheet" type="text/css"/>
-<link href="../_static/awesome-sphinx-design.css?v=a81faafa" rel="stylesheet" type="text/css"/>
+<link href="../_static/awesome-sphinx-design.css?v=b41b1d54" rel="stylesheet" type="text/css"/>
 <link href="../_static/logo_wo_text.svg" rel="icon"/>
 <link href="../search.html" rel="search" title="搜索"/>
 <link href="../genindex.html" rel="index" title="索引"/>
@@ -143,7 +143,7 @@
 </nav>
 <div id="content" role="main">
 <section class="tex2jax_ignore mathjax_ignore" id="lambda-cloud">
-<h1>在 Lambda Cloud 上部署<a class="headerlink" href="#lambda-cloud" title="Link to this heading">¶</a></h1>
+<span id="在-lambda-cloud-上部署"></span><h1>在 Lambda Cloud 上部署<a class="headerlink" href="#lambda-cloud" title="Link to this heading">¶</a></h1>
 <p><a class="reference external" href="https://lambda.ai">Lambda Cloud</a> 提供普通的按需 GPU 虚拟机，按分钟计费，直到你终止它们——没有编排层，也没有抢占。本指南将带你完成端到端的流程——配置一个 TuFT 服务器，在 Lambda GPU 上启动它，在本地（笔记本）上基于 <code class="docutils literal notranslate"><span class="pre">Qwen/Qwen3-0.6B</span></code> 训练一个"像 Yoda 一样说话"的 LoRA，并下载该适配器——<strong>无需本地 GPU</strong>。</p>
 <div class="note admonition">
 <p class="admonition-title">你将构建的内容</p>
@@ -154,7 +154,7 @@
 <p>与 Modal 不同，Lambda 虚拟机会<strong>持续计费，直到你终止它</strong>——没有空闲/自动停止。完成后务必销毁（终止）实例（参见 <a class="reference internal" href="#step-5-tear-down">第 5 步</a>）。</p>
 </div>
 <section id="id1">
-<h2>准备工作<a class="headerlink" href="#id1" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id1'">¶</a></h2>
+<span id="准备工作"></span><h2>准备工作<a class="headerlink" href="#id1" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id1'">¶</a></h2>
 <ol class="arabic">
 <li><p><strong>一个 Lambda Cloud 账户、API key 和 SSH key。</strong> 在
 <a class="reference external" href="https://cloud.lambda.ai">Lambda Cloud 控制台</a>中，生成一个 API key
@@ -174,7 +174,7 @@
 </ol>
 </section>
 <section id="id2">
-<h2>第 1 步 —— 配置服务器<a class="headerlink" href="#id2" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id2'">¶</a></h2>
+<span id="第-1-步--配置服务器"></span><h2>第 1 步 —— 配置服务器<a class="headerlink" href="#id2" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id2'">¶</a></h2>
 <p>部署辅助脚本 <a class="reference external" href="https://github.com/agentscope-ai/TuFT/tree/main/deploy/lambda/launch.py"><code class="docutils literal notranslate"><span class="pre">deploy/lambda/launch.py</span></code></a>
 是<strong>配置文件驱动</strong>的，并与 Modal 启动器保持一致：你编辑一个标准的
 <code class="docutils literal notranslate"><span class="pre">tuft_config.yaml</span></code> 并运行该脚本。Lambda 基础设施配置放在一个可选的 <code class="docutils literal notranslate"><span class="pre">lambda:</span></code> 小节中，该小节会在服务器看到之前被剥离。</p>
@@ -221,7 +221,7 @@ a100</strong>，仅在万不得已时才使用 a10。对于本训练示例，请
 </div>
 </section>
 <section id="gpu">
-<h2>第 2 步 —— 启动 GPU 服务器<a class="headerlink" href="#gpu" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#gpu'">¶</a></h2>
+<span id="第-2-步--启动-gpu-服务器"></span><h2>第 2 步 —— 启动 GPU 服务器<a class="headerlink" href="#gpu" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#gpu'">¶</a></h2>
 <p>运行启动器。在未指定实例的情况下，它会自动选择与你的 <code class="docutils literal notranslate"><span class="pre">gpu:</span></code> 提示相匹配、可用且最便宜的 GPU，对其进行置备，并通过 cloud-init 在 Docker 中自我引导 TuFT（无需手动 SSH）：</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><code><span id="line-1">python<span class="w"> </span>deploy/lambda/launch.py<span class="w"> </span>--config<span class="w"> </span>yoda_lambda.yaml
 </span></code></pre></div>
@@ -241,7 +241,7 @@ a100</strong>，仅在万不得已时才使用 a10。对于本训练示例，请
 </div>
 </section>
 <section id="yoda-lora">
-<h2>第 3 步 —— 在本地（笔记本）上训练 Yoda LoRA<a class="headerlink" href="#yoda-lora" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#yoda-lora'">¶</a></h2>
+<span id="第-3-步--在本地笔记本上训练-yoda-lora"></span><h2>第 3 步 —— 在本地（笔记本）上训练 Yoda LoRA<a class="headerlink" href="#yoda-lora" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#yoda-lora'">¶</a></h2>
 <p>在一个终端中打开上面打印的 SSH 隧道（首次启动会拉取镜像并加载 vLLM，这可能需要几分钟）：</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><code><span id="line-1">ssh<span class="w"> </span>-N<span class="w"> </span>-L<span class="w"> </span><span class="m">10610</span>:localhost:10610<span class="w"> </span>ubuntu@203.0.113.45
 </span></code></pre></div>
@@ -315,7 +315,7 @@ a100</strong>，仅在万不得已时才使用 a10。对于本训练示例，请
 </div>
 </section>
 <section id="id3">
-<h2>第 4 步 —— 下载适配器<a class="headerlink" href="#id3" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id3'">¶</a></h2>
+<span id="第-4-步--下载适配器"></span><h2>第 4 步 —— 下载适配器<a class="headerlink" href="#id3" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id3'">¶</a></h2>
 <p>训练会向服务器的 <code class="docutils literal notranslate"><span class="pre">checkpoint_dir</span></code> 写入一个标准的 <a class="reference external" href="https://huggingface.co/docs/peft">PEFT</a> LoRA 适配器，在虚拟机上它位于 <code class="docutils literal notranslate"><span class="pre">/home/ubuntu/tuft-data/checkpoints</span></code> 下。脚本会打印一个 <code class="docutils literal notranslate"><span class="pre">run_id</span></code>——用 <code class="docutils literal notranslate"><span class="pre">scp</span></code> 把适配器从实例上拷贝下来：</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><code><span id="line-1">scp<span class="w"> </span>-r<span class="w"> </span>ubuntu@203.0.113.45:/home/ubuntu/tuft-data/checkpoints/&lt;run_id&gt;<span class="w"> </span>./weights/
 </span><span id="line-2"><span class="c1"># -&gt; ./weights/&lt;run_id&gt;/yoda-final/adapter/{adapter_config.json, adapter_model.safetensors}</span>
@@ -337,7 +337,7 @@ a100</strong>，仅在万不得已时才使用 a10。对于本训练示例，请
 </div>
 </section>
 <section id="step-5-tear-down">
-<span id="id4"></span><h2>第 5 步 —— 销毁（终止）<a class="headerlink" href="#step-5-tear-down" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#step-5-tear-down'">¶</a></h2>
+<span id="id4"></span><span id="第-5-步--销毁终止"></span><h2>第 5 步 —— 销毁（终止）<a class="headerlink" href="#step-5-tear-down" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#step-5-tear-down'">¶</a></h2>
 <p>Lambda 会一直计费直到你终止，所以完成后请务必关闭实例：</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><code><span id="line-1">python<span class="w"> </span>deploy/lambda/launch.py<span class="w"> </span>--down<span class="w"> </span>--instance-id<span class="w"> </span>abcd1234...
 </span><span id="line-2"><span class="c1"># or by name:</span>
@@ -355,7 +355,7 @@ a100</strong>，仅在万不得已时才使用 a10。对于本训练示例，请
 </div>
 </section>
 <section id="id5">
-<h2>后续步骤<a class="headerlink" href="#id5" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id5'">¶</a></h2>
+<span id="后续步骤"></span><h2>后续步骤<a class="headerlink" href="#id5" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id5'">¶</a></h2>
 <ul class="simple">
 <li><p>通过更改配置中的两处名称来尝试更大的模型（例如 <code class="docutils literal notranslate"><span class="pre">Qwen/Qwen3-4B</span></code>）；自动选择的 a100（80 GB）有充裕的空间。</p></li>
 <li><p>更喜欢缩容至零的方案？参见 <a class="reference internal" href="modal.html"><span class="std std-doc">Modal 指南</span></a>。</p></li>
@@ -389,9 +389,9 @@ a100</strong>，仅在万不得已时才使用 a10。对于本训练示例，请
 <script src="../_static/documentation_options.js?v=88bc7887"></script>
 <script src="../_static/doctools.js?v=9bcbadda"></script>
 <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
-<script defer="defer" src="../_static/theme.js?v=5db23cf8"></script>
+<script defer="defer" src="../_static/theme.js?v=49cc6205"></script>
 <script src="../_static/translations.js?v=beaddf03"></script>
-<script src="../_static/design-tabs.js?v=f930bc37"></script>
+<script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
 <script src="../_static/custom.js?v=d0898e36"></script>
 </body>
 </html>

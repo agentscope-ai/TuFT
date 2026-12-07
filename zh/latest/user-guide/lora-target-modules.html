@@ -25,10 +25,10 @@
 <meta content="LoRA 目标模块 | TuFT" property="og:title"/>
 <meta content="LoRA 目标模块 | TuFT" name="twitter:title"/>
 <link href="../_static/pygments.css?v=03e43079" rel="stylesheet" type="text/css"/>
-<link href="../_static/theme.css?v=d6d7c91b" rel="stylesheet" type="text/css"/>
-<link href="../_static/sphinx-design.min.css?v=95c83b7e" rel="stylesheet" type="text/css"/>
+<link href="../_static/theme.css?v=009055c6" rel="stylesheet" type="text/css"/>
+<link href="../_static/sphinx-design.min.css?v=6a604523" rel="stylesheet" type="text/css"/>
 <link href="../_static/custom.css?v=ad1d39bd" rel="stylesheet" type="text/css"/>
-<link href="../_static/awesome-sphinx-design.css?v=a81faafa" rel="stylesheet" type="text/css"/>
+<link href="../_static/awesome-sphinx-design.css?v=b41b1d54" rel="stylesheet" type="text/css"/>
 <link href="../_static/logo_wo_text.svg" rel="icon"/>
 <link href="../search.html" rel="search" title="搜索"/>
 <link href="../genindex.html" rel="index" title="索引"/>
@@ -143,11 +143,11 @@
 </nav>
 <div id="content" role="main">
 <section class="tex2jax_ignore mathjax_ignore" id="lora">
-<h1>LoRA 目标模块<a class="headerlink" href="#lora" title="Link to this heading">¶</a></h1>
+<span id="lora-目标模块"></span><h1>LoRA 目标模块<a class="headerlink" href="#lora" title="Link to this heading">¶</a></h1>
 <p>本页说明 TuFT 如何把客户端 LoRA 标志（<code class="docutils literal notranslate"><span class="pre">train_attn</span></code>、<code class="docutils literal notranslate"><span class="pre">train_mlp</span></code>、
 <code class="docutils literal notranslate"><span class="pre">train_unembed</span></code>）解析为具体的模块名，以及围绕它们的规则。</p>
 <section id="id1">
-<h2>解析方式<a class="headerlink" href="#id1" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id1'">¶</a></h2>
+<span id="解析方式"></span><h2>解析方式<a class="headerlink" href="#id1" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id1'">¶</a></h2>
 <p>TuFT 读取模型的 <code class="docutils literal notranslate"><span class="pre">config.json</span></code> 获取模型类型，并把每个标志映射为模块名。对于
 Qwen 和 Llama 模型，<code class="docutils literal notranslate"><span class="pre">train_attn</span></code> 覆盖 <code class="docutils literal notranslate"><span class="pre">q_proj</span></code>/<code class="docutils literal notranslate"><span class="pre">k_proj</span></code>/<code class="docutils literal notranslate"><span class="pre">v_proj</span></code>/<code class="docutils literal notranslate"><span class="pre">o_proj</span></code>，
 <code class="docutils literal notranslate"><span class="pre">train_mlp</span></code> 覆盖 <code class="docutils literal notranslate"><span class="pre">gate_proj</span></code>/<code class="docutils literal notranslate"><span class="pre">up_proj</span></code>/<code class="docutils literal notranslate"><span class="pre">down_proj</span></code>；在 Llama 上，
@@ -159,7 +159,7 @@ Hugging Face 模型 ID）时，由模型名决定。</p>
 <code class="docutils literal notranslate"><span class="pre">linear_attn.out_proj</span></code>。</p>
 </section>
 <section id="gated-deltanet">
-<h2>完整 Gated DeltaNet 覆盖（可选项）<a class="headerlink" href="#gated-deltanet" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#gated-deltanet'">¶</a></h2>
+<span id="完整-gated-deltanet-覆盖可选项"></span><h2>完整 Gated DeltaNet 覆盖（可选项）<a class="headerlink" href="#gated-deltanet" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#gated-deltanet'">¶</a></h2>
 <p>在模型配置中设置 <code class="docutils literal notranslate"><span class="pre">qwen_gated_deltanet_full_lora:</span> <span class="pre">true</span></code>，可以额外为
 <code class="docutils literal notranslate"><span class="pre">linear_attn.in_proj_a</span></code> 和 <code class="docutils literal notranslate"><span class="pre">linear_attn.in_proj_b</span></code> 添加 LoRA。此运维侧选项
 同时应用于 HF 和 FSDP，并会产生不同于默认值的检查点模块结构；更改该选项同样
@@ -167,7 +167,7 @@ Hugging Face 模型 ID）时，由模型名决定。</p>
 行为一致。</p>
 </section>
 <section id="moe">
-<h2>MoE 模型<a class="headerlink" href="#moe" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#moe'">¶</a></h2>
+<span id="moe-模型"></span><h2>MoE 模型<a class="headerlink" href="#moe" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#moe'">¶</a></h2>
 <p>对于 MoE 变体（模型类型 <code class="docutils literal notranslate"><span class="pre">qwen3_5_moe</span></code>，如 Qwen3.6-35B-A3B），目标模块列表相同
 并覆盖共享专家。路由专家是融合的 3D 参数，没有独立的
 <code class="docutils literal notranslate"><span class="pre">gate_proj</span></code>/<code class="docutils literal notranslate"><span class="pre">up_proj</span></code>/<code class="docutils literal notranslate"><span class="pre">down_proj</span></code> 模块，因此 <code class="docutils literal notranslate"><span class="pre">train_mlp</span></code> 会额外通过 peft
@@ -181,14 +181,14 @@ peft 格式的专家适配器键，训练和推理涉及的目标一致。</p>
 侧的方式相同。</p>
 </section>
 <section id="id2">
-<h2>每个目标都必须匹配真实模块<a class="headerlink" href="#id2" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id2'">¶</a></h2>
+<span id="每个目标都必须匹配真实模块"></span><h2>每个目标都必须匹配真实模块<a class="headerlink" href="#id2" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id2'">¶</a></h2>
 <p>TuFT 要求解析出的每个目标模块名都必须在加载的模型中匹配到至少一个真实模块。
 HF 后端在创建适配器时检查；FSDP 后端在 worker 启动时检查槽位列表。如果模型的
 <code class="docutils literal notranslate"><span class="pre">config.json</span></code> 与真实架构不符，请求会被拒绝并列出未匹配的模块名，而不是只训练
 其中存在的部分模块。</p>
 </section>
 <section id="qwen-train-unembed">
-<h2>Qwen 模型上的 train_unembed<a class="headerlink" href="#qwen-train-unembed" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#qwen-train-unembed'">¶</a></h2>
+<span id="qwen-模型上的-train_unembed"></span><h2>Qwen 模型上的 train_unembed<a class="headerlink" href="#qwen-train-unembed" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#qwen-train-unembed'">¶</a></h2>
 <p>TuFT 目前会接受 Qwen 系列模型上的 <code class="docutils literal notranslate"><span class="pre">train_unembed=True</span></code>，但不会添加
 embedding 或 unembedding 目标模块。与 Tinker 官方服务保持一致的
 <code class="docutils literal notranslate"><span class="pre">embed_tokens</span></code> 训练和服务支持跟踪于
@@ -220,9 +220,9 @@ embedding 模块支持的 vLLM 正式发布版。</p>
 <script src="../_static/documentation_options.js?v=88bc7887"></script>
 <script src="../_static/doctools.js?v=9bcbadda"></script>
 <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
-<script defer="defer" src="../_static/theme.js?v=5db23cf8"></script>
+<script defer="defer" src="../_static/theme.js?v=49cc6205"></script>
 <script src="../_static/translations.js?v=beaddf03"></script>
-<script src="../_static/design-tabs.js?v=f930bc37"></script>
+<script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
 <script src="../_static/custom.js?v=d0898e36"></script>
 </body>
 </html>

@@ -25,10 +25,10 @@
 <meta content="安装指南 | TuFT" property="og:title"/>
 <meta content="安装指南 | TuFT" name="twitter:title"/>
 <link href="../_static/pygments.css?v=03e43079" rel="stylesheet" type="text/css"/>
-<link href="../_static/theme.css?v=d6d7c91b" rel="stylesheet" type="text/css"/>
-<link href="../_static/sphinx-design.min.css?v=95c83b7e" rel="stylesheet" type="text/css"/>
+<link href="../_static/theme.css?v=009055c6" rel="stylesheet" type="text/css"/>
+<link href="../_static/sphinx-design.min.css?v=6a604523" rel="stylesheet" type="text/css"/>
 <link href="../_static/custom.css?v=ad1d39bd" rel="stylesheet" type="text/css"/>
-<link href="../_static/awesome-sphinx-design.css?v=a81faafa" rel="stylesheet" type="text/css"/>
+<link href="../_static/awesome-sphinx-design.css?v=b41b1d54" rel="stylesheet" type="text/css"/>
 <link href="../_static/logo_wo_text.svg" rel="icon"/>
 <link href="../search.html" rel="search" title="搜索"/>
 <link href="../genindex.html" rel="index" title="索引"/>
@@ -143,7 +143,7 @@
 </nav>
 <div id="content" role="main">
 <section class="tex2jax_ignore mathjax_ignore" id="id1">
-<h1>安装指南<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h1>
+<span id="安装指南"></span><h1>安装指南<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h1>
 <p>本指南介绍安装 TuFT 的不同方式。</p>
 <div class="tip admonition">
 <p class="admonition-title">🚀 没有 GPU？没问题！</p>
@@ -154,7 +154,7 @@
 参阅 <strong><a class="reference internal" href="../deployment/index.html"><span class="std std-doc">部署指南</span></a></strong>。</p>
 </div>
 <section id="id2">
-<h2>快速安装<a class="headerlink" href="#id2" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id2'">¶</a></h2>
+<span id="快速安装"></span><h2>快速安装<a class="headerlink" href="#id2" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id2'">¶</a></h2>
 <blockquote>
 <div><p><strong>注意</strong>：此脚本支持 Unix 平台。其他平台请参阅下面的手动安装部分。</p>
 </div></blockquote>
@@ -167,7 +167,7 @@
 </span></code></pre></div>
 </div>
 <section id="gpu-wheel">
-<h3>GPU wheel 变体选择与安装器选项<a class="headerlink" href="#gpu-wheel" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#gpu-wheel'">¶</a></h3>
+<span id="gpu-wheel-变体选择与安装器选项"></span><h3>GPU wheel 变体选择与安装器选项<a class="headerlink" href="#gpu-wheel" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#gpu-wheel'">¶</a></h3>
 <p>默认情况下（<code class="docutils literal notranslate"><span class="pre">--torch-backend</span> <span class="pre">auto</span></code>），安装器会<strong>在下载任何内容之前</strong>检测 NVIDIA 驱动，为固定版本的 torch/vLLM 依赖栈选择已验证的 CUDA 13.0 wheel 变体（<code class="docutils literal notranslate"><span class="pre">cu130</span></code>），并在安装完成后运行导入检查和 CUDA 冒烟测试。如果驱动不支持 CUDA 13.0，安装器会给出明确的指引并失败，而不是装出一个无法运行的环境。也可以显式指定后端，例如在没有 GPU 的机器上构建镜像或使用自定义 wheel 时：</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><code><span id="line-1"><span class="c1"># 显式使用 CUDA 13.0 wheels</span>
 </span><span id="line-2">/bin/bash<span class="w"> </span>-c<span class="w"> </span><span class="s2">"</span><span class="k">$(</span>curl<span class="w"> </span>-fsSL<span class="w"> </span>https://raw.githubusercontent.com/agentscope-ai/tuft/main/scripts/install.sh<span class="k">)</span><span class="s2">"</span><span class="w"> </span>--<span class="w"> </span>--torch-backend<span class="w"> </span>cu130
@@ -205,7 +205,7 @@
 </section>
 </section>
 <section id="id3">
-<h2>从源代码安装<a class="headerlink" href="#id3" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id3'">¶</a></h2>
+<span id="从源代码安装"></span><h2>从源代码安装<a class="headerlink" href="#id3" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id3'">¶</a></h2>
 <p>我们推荐使用 <a class="reference external" href="https://github.com/astral-sh/uv">uv</a> 进行依赖管理。</p>
 <ol class="arabic">
 <li><p>克隆仓库：</p>
@@ -243,7 +243,7 @@
 </ol>
 </section>
 <section id="pypi">
-<h2>通过 PyPI 安装<a class="headerlink" href="#pypi" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#pypi'">¶</a></h2>
+<span id="通过-pypi-安装"></span><h2>通过 PyPI 安装<a class="headerlink" href="#pypi" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#pypi'">¶</a></h2>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><code><span id="line-1">uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"tuft&gt;=0.1.8"</span>
 </span><span id="line-2">
 </span><span id="line-3"><span class="c1"># 根据需要安装可选依赖</span>
@@ -252,7 +252,7 @@
 </div>
 </section>
 <section id="docker">
-<h2>使用预构建的 Docker 镜像<a class="headerlink" href="#docker" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#docker'">¶</a></h2>
+<span id="使用预构建的-docker-镜像"></span><h2>使用预构建的 Docker 镜像<a class="headerlink" href="#docker" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#docker'">¶</a></h2>
 <p>如果本地安装遇到问题或想快速开始，可以使用预构建的 Docker 镜像。</p>
 <ol class="arabic">
 <li><p>从 GitHub Container Registry 拉取最新镜像：</p>
@@ -284,7 +284,7 @@
 </ol>
 </section>
 <section id="id4">
-<h2>运行服务器<a class="headerlink" href="#id4" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id4'">¶</a></h2>
+<span id="运行服务器"></span><h2>运行服务器<a class="headerlink" href="#id4" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id4'">¶</a></h2>
 <p>CLI 启动一个 FastAPI 服务器：</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><code><span id="line-1">tuft<span class="w"> </span>launch<span class="w"> </span>--port<span class="w"> </span><span class="m">10610</span><span class="w"> </span>--config<span class="w"> </span>/path/to/tuft_config.yaml
 </span></code></pre></div>
@@ -331,9 +331,9 @@
 <script src="../_static/documentation_options.js?v=88bc7887"></script>
 <script src="../_static/doctools.js?v=9bcbadda"></script>
 <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
-<script defer="defer" src="../_static/theme.js?v=5db23cf8"></script>
+<script defer="defer" src="../_static/theme.js?v=49cc6205"></script>
 <script src="../_static/translations.js?v=beaddf03"></script>
-<script src="../_static/design-tabs.js?v=f930bc37"></script>
+<script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
 <script src="../_static/custom.js?v=d0898e36"></script>
 </body>
 </html>

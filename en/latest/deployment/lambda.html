@@ -25,10 +25,10 @@
 <meta content="Deploy on Lambda Cloud | TuFT" property="og:title"/>
 <meta content="Deploy on Lambda Cloud | TuFT" name="twitter:title"/>
 <link href="../_static/pygments.css?v=03e43079" rel="stylesheet" type="text/css"/>
-<link href="../_static/theme.css?v=d6d7c91b" rel="stylesheet" type="text/css"/>
-<link href="../_static/sphinx-design.min.css?v=95c83b7e" rel="stylesheet" type="text/css"/>
+<link href="../_static/theme.css?v=009055c6" rel="stylesheet" type="text/css"/>
+<link href="../_static/sphinx-design.min.css?v=6a604523" rel="stylesheet" type="text/css"/>
 <link href="../_static/custom.css?v=ad1d39bd" rel="stylesheet" type="text/css"/>
-<link href="../_static/awesome-sphinx-design.css?v=a81faafa" rel="stylesheet" type="text/css"/>
+<link href="../_static/awesome-sphinx-design.css?v=b41b1d54" rel="stylesheet" type="text/css"/>
 <link href="../_static/logo_wo_text.svg" rel="icon"/>
 <link href="../search.html" rel="search" title="Search"/>
 <link href="../genindex.html" rel="index" title="Index"/>
@@ -184,7 +184,7 @@ locally (all GPU dependencies run inside the container on the VM):</p>
 </ol>
 </section>
 <section id="step-1-configure-the-server">
-<h2>Step 1 — Configure the server<a class="headerlink" href="#step-1-configure-the-server" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#step-1-configure-the-server'">¶</a></h2>
+<span id="step-1--configure-the-server"></span><h2>Step 1 — Configure the server<a class="headerlink" href="#step-1-configure-the-server" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#step-1-configure-the-server'">¶</a></h2>
 <p>The deploy helper <a class="reference external" href="https://github.com/agentscope-ai/TuFT/tree/main/deploy/lambda/launch.py"><code class="docutils literal notranslate"><span class="pre">deploy/lambda/launch.py</span></code></a>
 is <strong>config-file driven</strong> and mirrors the Modal launcher: you edit a standard
 <code class="docutils literal notranslate"><span class="pre">tuft_config.yaml</span></code> and run the script. Lambda infra goes in an optional <code class="docutils literal notranslate"><span class="pre">lambda:</span></code> section
@@ -232,7 +232,7 @@ a100</strong> and uses a10 only as a last resort. For this training example, sta
 </div>
 </section>
 <section id="step-2-launch-the-gpu-server">
-<h2>Step 2 — Launch the GPU server<a class="headerlink" href="#step-2-launch-the-gpu-server" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#step-2-launch-the-gpu-server'">¶</a></h2>
+<span id="step-2--launch-the-gpu-server"></span><h2>Step 2 — Launch the GPU server<a class="headerlink" href="#step-2-launch-the-gpu-server" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#step-2-launch-the-gpu-server'">¶</a></h2>
 <p>Run the launcher. With no instance pinned, it auto-selects the cheapest available GPU that
 matches your <code class="docutils literal notranslate"><span class="pre">gpu:</span></code> hint, provisions it, and self-bootstraps TuFT in Docker via cloud-init
 (no manual SSH needed):</p>
@@ -256,7 +256,7 @@ existing instance instead of launching a new one, pass <code class="docutils lit
 </div>
 </section>
 <section id="step-3-train-the-yoda-lora-from-your-laptop">
-<h2>Step 3 — Train the Yoda LoRA from your laptop<a class="headerlink" href="#step-3-train-the-yoda-lora-from-your-laptop" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#step-3-train-the-yoda-lora-from-your-laptop'">¶</a></h2>
+<span id="step-3--train-the-yoda-lora-from-your-laptop"></span><h2>Step 3 — Train the Yoda LoRA from your laptop<a class="headerlink" href="#step-3-train-the-yoda-lora-from-your-laptop" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#step-3-train-the-yoda-lora-from-your-laptop'">¶</a></h2>
 <p>Open the SSH tunnel printed above in one terminal (the first boot pulls the image and loads
 vLLM, which can take a few minutes):</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><code><span id="line-1">ssh<span class="w"> </span>-N<span class="w"> </span>-L<span class="w"> </span><span class="m">10610</span>:localhost:10610<span class="w"> </span>ubuntu@203.0.113.45
@@ -342,7 +342,7 @@ character.</p>
 </div>
 </section>
 <section id="step-4-download-the-adapter">
-<h2>Step 4 — Download the adapter<a class="headerlink" href="#step-4-download-the-adapter" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#step-4-download-the-adapter'">¶</a></h2>
+<span id="step-4--download-the-adapter"></span><h2>Step 4 — Download the adapter<a class="headerlink" href="#step-4-download-the-adapter" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#step-4-download-the-adapter'">¶</a></h2>
 <p>Training writes a standard <a class="reference external" href="https://huggingface.co/docs/peft">PEFT</a> LoRA adapter to the
 server’s <code class="docutils literal notranslate"><span class="pre">checkpoint_dir</span></code>, which on the VM lives under <code class="docutils literal notranslate"><span class="pre">/home/ubuntu/tuft-data/checkpoints</span></code>.
 The script prints a <code class="docutils literal notranslate"><span class="pre">run_id</span></code> — copy the adapter off the instance with <code class="docutils literal notranslate"><span class="pre">scp</span></code>:</p>
@@ -368,7 +368,7 @@ The script prints a <code class="docutils literal notranslate"><span class="pre"
 </div>
 </section>
 <section id="step-5-tear-down">
-<span id="id1"></span><h2>Step 5 — Tear down<a class="headerlink" href="#step-5-tear-down" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#step-5-tear-down'">¶</a></h2>
+<span id="id1"></span><span id="step-5--tear-down"></span><h2>Step 5 — Tear down<a class="headerlink" href="#step-5-tear-down" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#step-5-tear-down'">¶</a></h2>
 <p>Lambda bills until you terminate, so always shut the instance down when finished:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><code><span id="line-1">python<span class="w"> </span>deploy/lambda/launch.py<span class="w"> </span>--down<span class="w"> </span>--instance-id<span class="w"> </span>abcd1234...
 </span><span id="line-2"><span class="c1"># or by name:</span>
@@ -424,8 +424,8 @@ auto-picked a100 (80 GB) has ample room.</p></li>
 <script src="../_static/documentation_options.js?v=000c92bf"></script>
 <script src="../_static/doctools.js?v=9bcbadda"></script>
 <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
-<script defer="defer" src="../_static/theme.js?v=5db23cf8"></script>
-<script src="../_static/design-tabs.js?v=f930bc37"></script>
+<script defer="defer" src="../_static/theme.js?v=49cc6205"></script>
+<script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
 <script src="../_static/custom.js?v=d0898e36"></script>
 </body>
 </html>

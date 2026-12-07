@@ -25,10 +25,10 @@
 <meta content="Chat 监督微调（SFT） | TuFT" property="og:title"/>
 <meta content="Chat 监督微调（SFT） | TuFT" name="twitter:title"/>
 <link href="../_static/pygments.css?v=03e43079" rel="stylesheet" type="text/css"/>
-<link href="../_static/theme.css?v=d6d7c91b" rel="stylesheet" type="text/css"/>
-<link href="../_static/sphinx-design.min.css?v=95c83b7e" rel="stylesheet" type="text/css"/>
+<link href="../_static/theme.css?v=009055c6" rel="stylesheet" type="text/css"/>
+<link href="../_static/sphinx-design.min.css?v=6a604523" rel="stylesheet" type="text/css"/>
 <link href="../_static/custom.css?v=ad1d39bd" rel="stylesheet" type="text/css"/>
-<link href="../_static/awesome-sphinx-design.css?v=a81faafa" rel="stylesheet" type="text/css"/>
+<link href="../_static/awesome-sphinx-design.css?v=b41b1d54" rel="stylesheet" type="text/css"/>
 <link href="../_static/logo_wo_text.svg" rel="icon"/>
 <link href="../search.html" rel="search" title="搜索"/>
 <link href="../genindex.html" rel="index" title="索引"/>
@@ -143,11 +143,11 @@
 </nav>
 <div id="content" role="main">
 <section class="tex2jax_ignore mathjax_ignore" id="chat-sft">
-<h1>Chat 监督微调（SFT）<a class="headerlink" href="#chat-sft" title="Link to this heading">¶</a></h1>
+<span id="chat-监督微调sft"></span><h1>Chat 监督微调（SFT）<a class="headerlink" href="#chat-sft" title="Link to this heading">¶</a></h1>
 <p>本指南演示如何使用运行中的 TuFT 服务器对<strong>聊天格式数据</strong>进行<strong>监督微调（SFT）</strong>。完整的可运行代码在 <code class="docutils literal notranslate"><span class="pre">examples/chat_sft/chat_sft.ipynb</span></code> notebook 中。虽然这是一个通用的 SFT 指南，但它也记录了用户在使用 TuFT 进行 SFT 时可能遇到的常见问题，并提供逐步指导帮助他们成功完成端到端运行。</p>
 <hr class="docutils"/>
 <section id="id1">
-<h2>您将学到<a class="headerlink" href="#id1" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id1'">¶</a></h2>
+<span id="您将学到"></span><h2>您将学到<a class="headerlink" href="#id1" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id1'">¶</a></h2>
 <ol class="arabic simple">
 <li><p>如何从 HuggingFace 加载<strong>聊天数据集</strong>并提取多轮 <code class="docutils literal notranslate"><span class="pre">messages</span></code></p></li>
 <li><p>如何使用<strong>模型聊天模板</strong>格式化对话（<code class="docutils literal notranslate"><span class="pre">apply_chat_template</span></code>）</p></li>
@@ -158,7 +158,7 @@
 </section>
 <hr class="docutils"/>
 <section id="id2">
-<h2>目录<a class="headerlink" href="#id2" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id2'">¶</a></h2>
+<span id="目录"></span><h2>目录<a class="headerlink" href="#id2" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id2'">¶</a></h2>
 <ol class="arabic simple">
 <li><p><a class="reference internal" href="#sft-vs-rl">何时使用 SFT vs. RL</a></p></li>
 <li><p><a class="reference internal" href="#id4">数据集</a></p></li>
@@ -177,9 +177,9 @@
 </section>
 <hr class="docutils"/>
 <section id="sft-vs-rl">
-<h2>何时使用 SFT vs. RL<a class="headerlink" href="#sft-vs-rl" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#sft-vs-rl'">¶</a></h2>
+<span id="何时使用-sft-vs-rl"></span><h2>何时使用 SFT vs. RL<a class="headerlink" href="#sft-vs-rl" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#sft-vs-rl'">¶</a></h2>
 <section id="id3">
-<h3>SFT vs. RL（高层对比）<a class="headerlink" href="#id3" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id3'">¶</a></h3>
+<span id="sft-vs-rl高层对比"></span><h3>SFT vs. RL（高层对比）<a class="headerlink" href="#id3" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id3'">¶</a></h3>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>主题</p></th>
@@ -219,7 +219,7 @@
 </section>
 <hr class="docutils"/>
 <section id="id4">
-<h2>数据集<a class="headerlink" href="#id4" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id4'">¶</a></h2>
+<span id="数据集"></span><h2>数据集<a class="headerlink" href="#id4" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id4'">¶</a></h2>
 <p>本指南使用 <strong><a class="reference external" href="https://huggingface.co/datasets/HuggingFaceH4/no_robots"><code class="docutils literal notranslate"><span class="pre">no_robots</span></code></a></strong>。</p>
 <table class="docutils align-default">
 <thead>
@@ -254,7 +254,7 @@
 </section>
 <hr class="docutils"/>
 <section id="sft">
-<h2>最小训练示例（SFT）<a class="headerlink" href="#sft" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#sft'">¶</a></h2>
+<span id="最小训练示例sft"></span><h2>最小训练示例（SFT）<a class="headerlink" href="#sft" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#sft'">¶</a></h2>
 <p><strong>TuFT</strong>（Tenant-unified FineTuning，租户统一微调）是一个多租户系统，为大语言模型的微调提供统一的服务 API。它支持 Tinker 服务 API，可以与 Tinker SDK 一起使用。与 Tinker 不同，TuFT 可以在本地 GPU 上运行；以下实验在本地 <strong>2× NVIDIA A100-SXM4-80GB</strong> 设置上进行（驱动 550.54.15，CUDA 12.9）。运行示例前，请按照<a class="reference internal" href="../getting-started/installation.html"><span class="std std-doc">安装指南</span></a>在本地启动 TuFT 服务器。</p>
 <p>关键 TuFT 调用（完整代码在 <code class="docutils literal notranslate"><span class="pre">examples/chat_sft/chat_sft.ipynb</span></code>）：</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><code><span id="line-1"><span class="kn">import</span><span class="w"> </span><span class="nn">tinker</span>
@@ -277,9 +277,9 @@
 </section>
 <hr class="docutils"/>
 <section id="id5">
-<h2>关键概念<a class="headerlink" href="#id5" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id5'">¶</a></h2>
+<span id="关键概念"></span><h2>关键概念<a class="headerlink" href="#id5" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id5'">¶</a></h2>
 <section id="id6">
-<h3>聊天格式化与模板<a class="headerlink" href="#id6" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id6'">¶</a></h3>
+<span id="聊天格式化与模板"></span><h3>聊天格式化与模板<a class="headerlink" href="#id6" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id6'">¶</a></h3>
 <p>我们使用基础模型的聊天模板，使提示词遵循训练时看到的相同角色/标记格式。</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><code><span id="line-1"><span class="n">text</span> <span class="o">=</span> <span class="n">tokenizer</span><span class="o">.</span><span class="n">apply_chat_template</span><span class="p">(</span>
 </span><span id="line-2">    <span class="n">messages</span><span class="p">,</span>
@@ -296,7 +296,7 @@
 </ul>
 </section>
 <section id="id7">
-<h3>损失掩码（仅助手）<a class="headerlink" href="#id7" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id7'">¶</a></h3>
+<span id="损失掩码仅助手"></span><h3>损失掩码（仅助手）<a class="headerlink" href="#id7" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id7'">¶</a></h3>
 <p>对于聊天 SFT，我们通常希望模型学习生成<strong>助手响应</strong>，而不是预测<strong>用户提示词</strong>。因此我们构建每个 token 的权重：</p>
 <ul class="simple">
 <li><p><strong>助手</strong>轮次的 token → <code class="docutils literal notranslate"><span class="pre">weight</span> <span class="pre">=</span> <span class="pre">1.0</span></code></p></li>
@@ -326,7 +326,7 @@
 </div>
 </section>
 <section id="datum">
-<h3>Datum 格式<a class="headerlink" href="#datum" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#datum'">¶</a></h3>
+<span id="datum-格式"></span><h3>Datum 格式<a class="headerlink" href="#datum" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#datum'">¶</a></h3>
 <p>每个对话被转换为下一个 token 预测样本：</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">model_input</span></code>：token <code class="docutils literal notranslate"><span class="pre">[0..T-2]</span></code></p></li>
@@ -347,16 +347,14 @@
 </div>
 </section>
 <section id="id8">
-<h3>损失函数<a class="headerlink" href="#id8" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id8'">¶</a></h3>
+<span id="损失函数"></span><h3>损失函数<a class="headerlink" href="#id8" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id8'">¶</a></h3>
 <p>训练使用以下损失函数：</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">loss_fn="cross_entropy"</span></code></p></li>
 </ul>
 <p>TuFT 返回每个 token 的对数概率（<code class="docutils literal notranslate"><span class="pre">logprobs</span></code>）。本指南计算<strong>掩码负对数似然（NLL）</strong>：</p>
 <div class="math notranslate nohighlight">
-\[
-\mathrm{NLL}=\frac{\sum_{t}\bigl(-\log p(y_t)\bigr)\,w_t}{\sum_{t} w_t}
-\]</div>
+\[\mathrm{NLL}=\frac{\sum_{t}\bigl(-\log p(y_t)\bigr)\,w_t}{\sum_{t} w_t}\]</div>
 <p>最小计算：</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><code><span id="line-1"><span class="k">def</span><span class="w"> </span><span class="nf">masked_nll</span><span class="p">(</span><span class="n">loss_fn_outputs</span><span class="p">,</span> <span class="n">datums</span><span class="p">):</span>
 </span><span id="line-2">    <span class="n">total_loss</span><span class="p">,</span> <span class="n">total_w</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span>
@@ -371,10 +369,10 @@
 </section>
 <hr class="docutils"/>
 <section id="id9">
-<h2>参数选择<a class="headerlink" href="#id9" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id9'">¶</a></h2>
+<span id="参数选择"></span><h2>参数选择<a class="headerlink" href="#id9" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id9'">¶</a></h2>
 <p>本节解释如何选择 <code class="docutils literal notranslate"><span class="pre">lora_rank</span></code> 和 <code class="docutils literal notranslate"><span class="pre">learning_rate</span></code>，并总结实验结果的结论。本文档基于 <a class="reference external" href="https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507">Qwen/Qwen3-4B-Instruct-2507</a>。</p>
 <section id="lora-rank-learning-rate">
-<h3><code class="docutils literal notranslate"><span class="pre">lora_rank</span></code> 和 <code class="docutils literal notranslate"><span class="pre">learning_rate</span></code> 的作用<a class="headerlink" href="#lora-rank-learning-rate" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#lora-rank-learning-rate'">¶</a></h3>
+<span id="lora_rank-和-learning_rate-的作用"></span><h3><code class="docutils literal notranslate"><span class="pre">lora_rank</span></code> 和 <code class="docutils literal notranslate"><span class="pre">learning_rate</span></code> 的作用<a class="headerlink" href="#lora-rank-learning-rate" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#lora-rank-learning-rate'">¶</a></h3>
 <p>**<code class="docutils literal notranslate"><span class="pre">lora_rank</span></code>（LoRA 适配器秩）**控制适配器容量：</p>
 <ul class="simple">
 <li><p>更高的秩 = 更多可训练参数 → 可能更好的拟合，更多计算/内存，更高的过拟合风险</p></li>
@@ -388,7 +386,7 @@
 </ul>
 </section>
 <section id="id10">
-<h3>图表的实验结论<a class="headerlink" href="#id10" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id10'">¶</a></h3>
+<span id="图表的实验结论"></span><h3>图表的实验结论<a class="headerlink" href="#id10" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id10'">¶</a></h3>
 <p>基于<strong>图 1</strong>（测试 NLL）和<strong>图 2</strong>（训练平均 NLL）：</p>
 <ol class="arabic simple">
 <li><p>非常低的 LR（<code class="docutils literal notranslate"><span class="pre">1e-5</span></code>）收敛慢得多</p></li>
@@ -415,7 +413,7 @@
 </figure>
 </section>
 <section id="id11">
-<h3>实用建议<a class="headerlink" href="#id11" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id11'">¶</a></h3>
+<span id="实用建议"></span><h3>实用建议<a class="headerlink" href="#id11" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id11'">¶</a></h3>
 <ul class="simple">
 <li><p>强默认值：<code class="docutils literal notranslate"><span class="pre">lora_rank</span> <span class="pre">=</span> <span class="pre">8</span> <span class="pre">或</span> <span class="pre">32</span></code>，<code class="docutils literal notranslate"><span class="pre">learning_rate</span> <span class="pre">=</span> <span class="pre">1e-4</span></code></p></li>
 <li><p>更快的早期进展（风险更高）：<code class="docutils literal notranslate"><span class="pre">lora_rank</span> <span class="pre">=</span> <span class="pre">8</span> <span class="pre">或</span> <span class="pre">32</span></code>，<code class="docutils literal notranslate"><span class="pre">learning_rate</span> <span class="pre">=</span> <span class="pre">1e-3</span></code></p></li>
@@ -426,9 +424,9 @@
 </section>
 <hr class="docutils"/>
 <section id="id12">
-<h2>常见问题<a class="headerlink" href="#id12" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id12'">¶</a></h2>
+<span id="常见问题"></span><h2>常见问题<a class="headerlink" href="#id12" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id12'">¶</a></h2>
 <section id="huggingface-co">
-<h3>(1) 由于访问 <a class="reference external" href="http://huggingface.co">huggingface.co</a> 的网络问题导致数据集下载失败<a class="headerlink" href="#huggingface-co" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#huggingface-co'">¶</a></h3>
+<span id="1-由于访问-huggingfaceco-的网络问题导致数据集下载失败"></span><h3>(1) 由于访问 <a class="reference external" href="http://huggingface.co">huggingface.co</a> 的网络问题导致数据集下载失败<a class="headerlink" href="#huggingface-co" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#huggingface-co'">¶</a></h3>
 <p>如果您看到类似错误：</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><code><span id="line-1"><span class="n">MaxRetryError</span><span class="p">(</span><span class="s1">'HTTPSConnectionPool(host='</span><span class="n">huggingface</span><span class="o">.</span><span class="n">co</span><span class="s1">', port=443): Max retries exceeded ...</span>
 </span><span id="line-2"><span class="p">(</span><span class="n">Caused</span> <span class="n">by</span> <span class="n">NewConnectionError</span><span class="p">(</span><span class="o">...</span> <span class="p">[</span><span class="n">Errno</span> <span class="mi">101</span><span class="p">]</span> <span class="n">Network</span> <span class="ow">is</span> <span class="n">unreachable</span><span class="p">))</span><span class="s1">')</span>
@@ -443,7 +441,7 @@
 </section>
 <hr class="docutils"/>
 <section id="invalid-api-key">
-<h3>(2) <code class="docutils literal notranslate"><span class="pre">invalid</span> <span class="pre">Api_key</span></code><a class="headerlink" href="#invalid-api-key" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#invalid-api-key'">¶</a></h3>
+<span id="2-invalid-api_key"></span><h3>(2) <code class="docutils literal notranslate"><span class="pre">invalid</span> <span class="pre">Api_key</span></code><a class="headerlink" href="#invalid-api-key" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#invalid-api-key'">¶</a></h3>
 <p>在 Tinker SDK 中，环境变量 <code class="docutils literal notranslate"><span class="pre">TINKER_API_KEY</span></code> 优先于这里传递的 <code class="docutils literal notranslate"><span class="pre">api_key=</span></code> 参数：</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><code><span id="line-1"><span class="n">service_client</span> <span class="o">=</span> <span class="n">tinker</span><span class="o">.</span><span class="n">ServiceClient</span><span class="p">(</span><span class="n">base_url</span><span class="o">=</span><span class="n">TINKER_BASE_URL</span><span class="p">,</span> <span class="n">api_key</span><span class="o">=</span><span class="n">TINKER_API_KEY</span><span class="p">)</span>
 </span></code></pre></div>
@@ -455,7 +453,7 @@
 </section>
 <hr class="docutils"/>
 <section id="jupyter-tqdmwarning-iprogress-not-found">
-<h3>(3) Jupyter 警告：<code class="docutils literal notranslate"><span class="pre">TqdmWarning:</span> <span class="pre">IProgress</span> <span class="pre">not</span> <span class="pre">found...</span></code><a class="headerlink" href="#jupyter-tqdmwarning-iprogress-not-found" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#jupyter-tqdmwarning-iprogress-not-found'">¶</a></h3>
+<span id="3-jupyter-警告tqdmwarning-iprogress-not-found"></span><h3>(3) Jupyter 警告：<code class="docutils literal notranslate"><span class="pre">TqdmWarning:</span> <span class="pre">IProgress</span> <span class="pre">not</span> <span class="pre">found...</span></code><a class="headerlink" href="#jupyter-tqdmwarning-iprogress-not-found" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#jupyter-tqdmwarning-iprogress-not-found'">¶</a></h3>
 <p>如果您看到：</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><code><span id="line-1"><span class="n">TqdmWarning</span><span class="p">:</span> <span class="n">IProgress</span> <span class="ow">not</span> <span class="n">found</span><span class="o">.</span> <span class="n">Please</span> <span class="n">update</span> <span class="n">jupyter</span> <span class="ow">and</span> <span class="n">ipywidgets</span><span class="o">.</span>
 </span></code></pre></div>
@@ -473,7 +471,7 @@
 </section>
 <hr class="docutils"/>
 <section id="oom">
-<h3>(4) OOM 或训练缓慢<a class="headerlink" href="#oom" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#oom'">¶</a></h3>
+<span id="4-oom-或训练缓慢"></span><h3>(4) OOM 或训练缓慢<a class="headerlink" href="#oom" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#oom'">¶</a></h3>
 <p>如果遇到内存不足（OOM）错误或训练太慢，减少以下一个或多个：</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">MAX_LENGTH</span></code></p></li>
@@ -483,7 +481,7 @@
 <p>在大多数情况下，降低 <code class="docutils literal notranslate"><span class="pre">MAX_LENGTH</span></code> 带来最大的内存/速度改进，其次是 <code class="docutils literal notranslate"><span class="pre">BATCH_SIZE</span></code>，然后是 <code class="docutils literal notranslate"><span class="pre">LORA_RANK</span></code>。</p>
 </section>
 <section id="jupyter">
-<h3>(5) 将虚拟环境添加到 Jupyter（注册新内核）<a class="headerlink" href="#jupyter" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#jupyter'">¶</a></h3>
+<span id="5-将虚拟环境添加到-jupyter注册新内核"></span><h3>(5) 将虚拟环境添加到 Jupyter（注册新内核）<a class="headerlink" href="#jupyter" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#jupyter'">¶</a></h3>
 <p>如果您在远程服务器上工作，将现有的虚拟环境（virtualenv/venv）添加为可选的 Jupyter 内核通常很方便。</p>
 <ol class="arabic simple">
 <li><p><strong>激活虚拟环境</strong></p></li>
@@ -560,9 +558,9 @@
 <script src="../_static/documentation_options.js?v=88bc7887"></script>
 <script src="../_static/doctools.js?v=9bcbadda"></script>
 <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
-<script defer="defer" src="../_static/theme.js?v=5db23cf8"></script>
+<script defer="defer" src="../_static/theme.js?v=49cc6205"></script>
 <script src="../_static/translations.js?v=beaddf03"></script>
-<script src="../_static/design-tabs.js?v=f930bc37"></script>
+<script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
 <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
 <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 <script src="../_static/custom.js?v=d0898e36"></script>

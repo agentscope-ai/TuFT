@@ -25,10 +25,10 @@
 <meta content="Quickstart | TuFT" property="og:title"/>
 <meta content="Quickstart | TuFT" name="twitter:title"/>
 <link href="../_static/pygments.css?v=03e43079" rel="stylesheet" type="text/css"/>
-<link href="../_static/theme.css?v=d6d7c91b" rel="stylesheet" type="text/css"/>
-<link href="../_static/sphinx-design.min.css?v=95c83b7e" rel="stylesheet" type="text/css"/>
+<link href="../_static/theme.css?v=009055c6" rel="stylesheet" type="text/css"/>
+<link href="../_static/sphinx-design.min.css?v=6a604523" rel="stylesheet" type="text/css"/>
 <link href="../_static/custom.css?v=ad1d39bd" rel="stylesheet" type="text/css"/>
-<link href="../_static/awesome-sphinx-design.css?v=a81faafa" rel="stylesheet" type="text/css"/>
+<link href="../_static/awesome-sphinx-design.css?v=b41b1d54" rel="stylesheet" type="text/css"/>
 <link href="../_static/logo_wo_text.svg" rel="icon"/>
 <link href="../search.html" rel="search" title="Search"/>
 <link href="../genindex.html" rel="index" title="Index"/>
@@ -147,7 +147,7 @@
 <p>This example demonstrates how to use TuFT for training and sampling with the <a class="reference external" href="https://pypi.org/project/tinker/">Tinker SDK</a>.</p>
 <p>Make sure the server is running on port 10610 before running the code. See the <a class="reference internal" href="installation.html"><span class="std std-doc">Installation</span></a> section for instructions on starting the server.</p>
 <section id="data-preparation">
-<h2>1. Data Preparation<a class="headerlink" href="#data-preparation" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#data-preparation'">¶</a></h2>
+<span id="1-data-preparation"></span><h2>1. Data Preparation<a class="headerlink" href="#data-preparation" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#data-preparation'">¶</a></h2>
 <p>Prepare your training data in the format expected by TuFT:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><code><span id="line-1"><span class="kn">import</span><span class="w"> </span><span class="nn">tinker</span>
 </span><span id="line-2"><span class="kn">from</span><span class="w"> </span><span class="nn">tinker</span><span class="w"> </span><span class="kn">import</span> <span class="n">types</span>
@@ -194,7 +194,7 @@
 </div>
 </section>
 <section id="training">
-<h2>2. Training<a class="headerlink" href="#training" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#training'">¶</a></h2>
+<span id="2-training"></span><h2>2. Training<a class="headerlink" href="#training" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#training'">¶</a></h2>
 <p>Create a LoRA training client and perform forward/backward passes with optimizer steps:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><code><span id="line-1"><span class="c1"># Create a LoRA training client</span>
 </span><span id="line-2"><span class="n">training</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">create_lora_training_client</span><span class="p">(</span><span class="n">base_model</span><span class="o">=</span><span class="n">base_model</span><span class="p">,</span> <span class="n">rank</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">train_unembed</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
@@ -215,7 +215,7 @@
 </div>
 </section>
 <section id="save-checkpoint">
-<h2>3. Save Checkpoint<a class="headerlink" href="#save-checkpoint" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#save-checkpoint'">¶</a></h2>
+<span id="3-save-checkpoint"></span><h2>3. Save Checkpoint<a class="headerlink" href="#save-checkpoint" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#save-checkpoint'">¶</a></h2>
 <p>Save the trained model checkpoint and sampler weights:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><code><span id="line-1"><span class="c1"># Save checkpoint for training resumption</span>
 </span><span id="line-2"><span class="n">checkpoint</span> <span class="o">=</span> <span class="n">training</span><span class="o">.</span><span class="n">save_state</span><span class="p">(</span><span class="s2">"demo-checkpoint"</span><span class="p">)</span><span class="o">.</span><span class="n">result</span><span class="p">(</span><span class="n">timeout</span><span class="o">=</span><span class="mi">60</span><span class="p">)</span>
@@ -240,7 +240,7 @@
 </div>
 </section>
 <section id="sampling">
-<h2>4. Sampling<a class="headerlink" href="#sampling" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#sampling'">¶</a></h2>
+<span id="4-sampling"></span><h2>4. Sampling<a class="headerlink" href="#sampling" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#sampling'">¶</a></h2>
 <p>Load the saved weights and generate tokens:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><code><span id="line-1"><span class="c1"># Create a sampling client with saved weights</span>
 </span><span id="line-2"><span class="n">sampling</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">create_sampling_client</span><span class="p">(</span><span class="n">model_path</span><span class="o">=</span><span class="n">sampler_weights</span><span class="o">.</span><span class="n">path</span><span class="p">)</span>
@@ -305,8 +305,8 @@
 <script src="../_static/documentation_options.js?v=000c92bf"></script>
 <script src="../_static/doctools.js?v=9bcbadda"></script>
 <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
-<script defer="defer" src="../_static/theme.js?v=5db23cf8"></script>
-<script src="../_static/design-tabs.js?v=f930bc37"></script>
+<script defer="defer" src="../_static/theme.js?v=49cc6205"></script>
+<script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
 <script src="../_static/custom.js?v=d0898e36"></script>
 </body>
 </html>

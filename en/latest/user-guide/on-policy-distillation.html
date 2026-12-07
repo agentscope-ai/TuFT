@@ -25,10 +25,10 @@
 <meta content="On-Policy Distillation (OPD) | TuFT" property="og:title"/>
 <meta content="On-Policy Distillation (OPD) | TuFT" name="twitter:title"/>
 <link href="../_static/pygments.css?v=03e43079" rel="stylesheet" type="text/css"/>
-<link href="../_static/theme.css?v=d6d7c91b" rel="stylesheet" type="text/css"/>
-<link href="../_static/sphinx-design.min.css?v=95c83b7e" rel="stylesheet" type="text/css"/>
+<link href="../_static/theme.css?v=009055c6" rel="stylesheet" type="text/css"/>
+<link href="../_static/sphinx-design.min.css?v=6a604523" rel="stylesheet" type="text/css"/>
 <link href="../_static/custom.css?v=ad1d39bd" rel="stylesheet" type="text/css"/>
-<link href="../_static/awesome-sphinx-design.css?v=a81faafa" rel="stylesheet" type="text/css"/>
+<link href="../_static/awesome-sphinx-design.css?v=b41b1d54" rel="stylesheet" type="text/css"/>
 <link href="../_static/logo_wo_text.svg" rel="icon"/>
 <link href="../search.html" rel="search" title="Search"/>
 <link href="../genindex.html" rel="index" title="Index"/>
@@ -157,7 +157,7 @@ off-policy SFT, which suffers from compounding error). On TuFT it reuses the <st
 the <code class="docutils literal notranslate"><span class="pre">importance_sampling</span></code> loss, with a per-token advantage set to the teacher–student log-prob gap.</p>
 <hr class="docutils"/>
 <section id="what-you-ll-learn">
-<h2>What You’ll Learn<a class="headerlink" href="#what-you-ll-learn" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#what-you-ll-learn'">¶</a></h2>
+<span id="what-youll-learn"></span><h2>What You’ll Learn<a class="headerlink" href="#what-you-ll-learn" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#what-you-ll-learn'">¶</a></h2>
 <ol class="arabic simple">
 <li><p>What <strong>on-policy distillation</strong> is, and when to reach for it over <strong>SFT</strong> or <strong>RL</strong></p></li>
 <li><p>How to get a <strong>teacher’s per-token log-probs</strong> over the student’s tokens with <code class="docutils literal notranslate"><span class="pre">compute_logprobs</span></code></p></li>
@@ -338,7 +338,7 @@ own bare prompts, then ask the teacher how it would have scored those exact toke
 </div>
 </section>
 <section id="teacher-log-probs-via-compute-logprobs">
-<h3>Teacher Log-probs via <code class="docutils literal notranslate"><span class="pre">compute_logprobs</span></code><a class="headerlink" href="#teacher-log-probs-via-compute-logprobs" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#teacher-log-probs-via-compute-logprobs'">¶</a></h3>
+<span id="teacher-log-probs-via-compute_logprobs"></span><h3>Teacher Log-probs via <code class="docutils literal notranslate"><span class="pre">compute_logprobs</span></code><a class="headerlink" href="#teacher-log-probs-via-compute-logprobs" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#teacher-log-probs-via-compute-logprobs'">¶</a></h3>
 <p><code class="docutils literal notranslate"><span class="pre">compute_logprobs(prompt)</span></code> returns one log-prob per prompt token — <code class="docutils literal notranslate"><span class="pre">lp[i]</span> <span class="pre">=</span> <span class="pre">log</span> <span class="pre">P(token_i</span> <span class="pre">|</span> <span class="pre">token_0..i-1)</span></code>
 under that model. To score the <strong>student’s</strong> answer under the <strong>teacher</strong>, concatenate the teacher’s context
 with the student’s sampled token IDs (no re-tokenization — the IDs are reused verbatim) and slice out the
@@ -521,23 +521,23 @@ the script prints periodic <code class="docutils literal notranslate"><span clas
 </section>
 <hr class="docutils"/>
 <section id="q-a">
-<h2>Q&amp;A<a class="headerlink" href="#q-a" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#q-a'">¶</a></h2>
+<span id="qa"></span><h2>Q&amp;A<a class="headerlink" href="#q-a" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#q-a'">¶</a></h2>
 <section id="why-importance-sampling-and-not-a-dedicated-distillation-loss">
-<h3>(1) Why <code class="docutils literal notranslate"><span class="pre">importance_sampling</span></code> and not a dedicated “distillation” loss?<a class="headerlink" href="#why-importance-sampling-and-not-a-dedicated-distillation-loss" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#why-importance-sampling-and-not-a-dedicated-distillation-loss'">¶</a></h3>
+<span id="1-why-importance_sampling-and-not-a-dedicated-distillation-loss"></span><h3>(1) Why <code class="docutils literal notranslate"><span class="pre">importance_sampling</span></code> and not a dedicated “distillation” loss?<a class="headerlink" href="#why-importance-sampling-and-not-a-dedicated-distillation-loss" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#why-importance-sampling-and-not-a-dedicated-distillation-loss'">¶</a></h3>
 <p>Because OPD <em>is</em> policy-gradient with a per-token KL “reward.” <code class="docutils literal notranslate"><span class="pre">importance_sampling</span></code> already computes
 <code class="docutils literal notranslate"><span class="pre">−Σ</span> <span class="pre">exp(target_lp</span> <span class="pre">−</span> <span class="pre">sampling_lp)</span> <span class="pre">·</span> <span class="pre">advantage</span></code>; setting <code class="docutils literal notranslate"><span class="pre">advantage</span> <span class="pre">=</span> <span class="pre">teacher_lp</span> <span class="pre">−</span> <span class="pre">student_lp</span></code> makes that the
 on-policy distillation update. No new loss function is needed — and you get RL-style importance correction
 for free if the sampler and trainer log-probs drift.</p>
 </section>
 <section id="the-teacher-and-student-use-different-prompts-is-the-kl-still-valid">
-<h3>(2) The teacher and student use different prompts — is the KL still valid?<a class="headerlink" href="#the-teacher-and-student-use-different-prompts-is-the-kl-still-valid" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#the-teacher-and-student-use-different-prompts-is-the-kl-still-valid'">¶</a></h3>
+<span id="2-the-teacher-and-student-use-different-prompts--is-the-kl-still-valid"></span><h3>(2) The teacher and student use different prompts — is the KL still valid?<a class="headerlink" href="#the-teacher-and-student-use-different-prompts-is-the-kl-still-valid" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#the-teacher-and-student-use-different-prompts-is-the-kl-still-valid'">¶</a></h3>
 <p>Yes. The student and teacher define distributions over the <strong>same answer tokens</strong>, each conditioned on its
 own context. The reverse-KL is between those two conditionals at each answer position; minimizing it makes
 the bare-prompted student behave like the few-shot-prompted teacher. That is precisely the goal of context
 distillation.</p>
 </section>
 <section id="the-accuracy-jumps-but-the-student-still-doesn-t-emit-the-teacher-s-line-why">
-<h3>(3) The accuracy jumps but the student still doesn’t emit the teacher’s <code class="docutils literal notranslate"><span class="pre">####</span></code> line — why?<a class="headerlink" href="#the-accuracy-jumps-but-the-student-still-doesn-t-emit-the-teacher-s-line-why" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#the-accuracy-jumps-but-the-student-still-doesn-t-emit-the-teacher-s-line-why'">¶</a></h3>
+<span id="3-the-accuracy-jumps-but-the-student-still-doesnt-emit-the-teachers--line--why"></span><h3>(3) The accuracy jumps but the student still doesn’t emit the teacher’s <code class="docutils literal notranslate"><span class="pre">####</span></code> line — why?<a class="headerlink" href="#the-accuracy-jumps-but-the-student-still-doesn-t-emit-the-teacher-s-line-why" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#the-accuracy-jumps-but-the-student-still-doesn-t-emit-the-teacher-s-line-why'">¶</a></h3>
 <p>On-policy distillation can only reshape the probability of tokens the student <strong>actually samples</strong>. The bare
 Qwen3 student reasons well but never explores the literal <code class="docutils literal notranslate"><span class="pre">####</span></code> marker, so the teacher never gets to score
 (and reinforce) it on the student’s trajectory. What <em>does</em> transfer is the teacher’s <strong>reasoning quality and
@@ -547,13 +547,13 @@ of on-policy methods: they sharpen and re-weight explored behavior, they don’t
 little SFT.)</p>
 </section>
 <section id="compute-logprobs-returns-none-at-some-positions">
-<h3>(4) <code class="docutils literal notranslate"><span class="pre">compute_logprobs</span></code> returns <code class="docutils literal notranslate"><span class="pre">None</span></code> at some positions<a class="headerlink" href="#compute-logprobs-returns-none-at-some-positions" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#compute-logprobs-returns-none-at-some-positions'">¶</a></h3>
+<span id="4-compute_logprobs-returns-none-at-some-positions"></span><h3>(4) <code class="docutils literal notranslate"><span class="pre">compute_logprobs</span></code> returns <code class="docutils literal notranslate"><span class="pre">None</span></code> at some positions<a class="headerlink" href="#compute-logprobs-returns-none-at-some-positions" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#compute-logprobs-returns-none-at-some-positions'">¶</a></h3>
 <p>The first token has no preceding context, so its log-prob is <code class="docutils literal notranslate"><span class="pre">None</span></code>; the example treats any <code class="docutils literal notranslate"><span class="pre">None</span></code> as a
 zero advantage for that token. Because we always slice the <strong>answer</strong> region (<code class="docutils literal notranslate"><span class="pre">P</span> <span class="pre">+</span> <span class="pre">j</span></code> with <code class="docutils literal notranslate"><span class="pre">P</span> <span class="pre">≥</span> <span class="pre">1</span></code>), this only
 matters defensively.</p>
 </section>
 <section id="dataset-download-fails-huggingface-co-unreachable">
-<h3>(5) Dataset download fails (<a class="reference external" href="http://huggingface.co">huggingface.co</a> unreachable)<a class="headerlink" href="#dataset-download-fails-huggingface-co-unreachable" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#dataset-download-fails-huggingface-co-unreachable'">¶</a></h3>
+<span id="5-dataset-download-fails-huggingfaceco-unreachable"></span><h3>(5) Dataset download fails (<a class="reference external" href="http://huggingface.co">huggingface.co</a> unreachable)<a class="headerlink" href="#dataset-download-fails-huggingface-co-unreachable" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#dataset-download-fails-huggingface-co-unreachable'">¶</a></h3>
 <p>Set a mirror before importing <code class="docutils literal notranslate"><span class="pre">datasets</span></code>:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><code><span id="line-1"><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 </span><span id="line-2"><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"HF_ENDPOINT"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"https://hf-mirror.com"</span>
@@ -561,7 +561,7 @@ matters defensively.</p>
 </div>
 </section>
 <section id="oom-or-slow-on-a-small-gpu">
-<h3>(6) OOM or slow on a small GPU<a class="headerlink" href="#oom-or-slow-on-a-small-gpu" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#oom-or-slow-on-a-small-gpu'">¶</a></h3>
+<span id="6-oom-or-slow-on-a-small-gpu"></span><h3>(6) OOM or slow on a small GPU<a class="headerlink" href="#oom-or-slow-on-a-small-gpu" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#oom-or-slow-on-a-small-gpu'">¶</a></h3>
 <p>Lower <code class="docutils literal notranslate"><span class="pre">--max-new-tokens</span></code>, <code class="docutils literal notranslate"><span class="pre">--group-size</span></code>, or <code class="docutils literal notranslate"><span class="pre">--batch-size</span></code> (in that order), and/or reduce
 <code class="docutils literal notranslate"><span class="pre">sampling_memory_fraction</span></code> / <code class="docutils literal notranslate"><span class="pre">sampling_max_model_len</span></code> in <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code>. A 24GB L4 works with
 <code class="docutils literal notranslate"><span class="pre">--batch-size</span> <span class="pre">4</span> <span class="pre">--group-size</span> <span class="pre">2</span></code>; keep the teacher and student on the same base model (the default) so only
@@ -612,8 +612,8 @@ one model is resident on the GPU.</p>
 <script src="../_static/documentation_options.js?v=000c92bf"></script>
 <script src="../_static/doctools.js?v=9bcbadda"></script>
 <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
-<script defer="defer" src="../_static/theme.js?v=5db23cf8"></script>
-<script src="../_static/design-tabs.js?v=f930bc37"></script>
+<script defer="defer" src="../_static/theme.js?v=49cc6205"></script>
+<script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
 <script src="../_static/custom.js?v=d0898e36"></script>
 </body>
 </html>

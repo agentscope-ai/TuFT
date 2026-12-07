@@ -25,10 +25,10 @@
 <meta content="在 Hugging Face Jobs 上部署 | TuFT" property="og:title"/>
 <meta content="在 Hugging Face Jobs 上部署 | TuFT" name="twitter:title"/>
 <link href="../_static/pygments.css?v=03e43079" rel="stylesheet" type="text/css"/>
-<link href="../_static/theme.css?v=d6d7c91b" rel="stylesheet" type="text/css"/>
-<link href="../_static/sphinx-design.min.css?v=95c83b7e" rel="stylesheet" type="text/css"/>
+<link href="../_static/theme.css?v=009055c6" rel="stylesheet" type="text/css"/>
+<link href="../_static/sphinx-design.min.css?v=6a604523" rel="stylesheet" type="text/css"/>
 <link href="../_static/custom.css?v=ad1d39bd" rel="stylesheet" type="text/css"/>
-<link href="../_static/awesome-sphinx-design.css?v=a81faafa" rel="stylesheet" type="text/css"/>
+<link href="../_static/awesome-sphinx-design.css?v=b41b1d54" rel="stylesheet" type="text/css"/>
 <link href="../_static/logo_wo_text.svg" rel="icon"/>
 <link href="../search.html" rel="search" title="搜索"/>
 <link href="../genindex.html" rel="index" title="索引"/>
@@ -143,7 +143,7 @@
 </nav>
 <div id="content" role="main">
 <section class="tex2jax_ignore mathjax_ignore" id="hugging-face-jobs">
-<h1>在 Hugging Face Jobs 上部署<a class="headerlink" href="#hugging-face-jobs" title="Link to this heading">¶</a></h1>
+<span id="在-hugging-face-jobs-上部署"></span><h1>在 Hugging Face Jobs 上部署<a class="headerlink" href="#hugging-face-jobs" title="Link to this heading">¶</a></h1>
 <p><a class="reference external" href="https://huggingface.co/docs/hub/jobs">Hugging Face Jobs</a> 在 Hub 托管的硬件上运行一个 Docker 镜像，按分钟计费，并且可以通过一个需要身份验证的代理暴露容器端口。本指南将带你从头到尾完成整个流程——配置一个 TuFT 服务器、将其作为 Job 启动、在本地（笔记本）驱动训练，在 <code class="docutils literal notranslate"><span class="pre">Qwen/Qwen3-1.7B</span></code> 上训练一个"像尤达大师那样说话"的 LoRA，并下载该适配器——而且<strong>无需本地 GPU</strong>。</p>
 <div class="note admonition">
 <p class="admonition-title">你将构建的内容</p>
@@ -153,7 +153,7 @@
 <a class="reference external" href="https://huggingface.co/docs/hub/storage-buckets">Storage Bucket</a> 中。</p>
 </div>
 <section id="id1">
-<h2>准备工作<a class="headerlink" href="#id1" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id1'">¶</a></h2>
+<span id="准备工作"></span><h2>准备工作<a class="headerlink" href="#id1" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id1'">¶</a></h2>
 <ol class="arabic">
 <li><p><strong>一个可以运行 Jobs 的 Hugging Face 账户</strong>（参见
 <a class="reference external" href="https://huggingface.co/docs/hub/jobs-pricing">Jobs 定价</a>），并使用一个有权启动 Jobs 的 token 登录：</p>
@@ -172,7 +172,7 @@
 <p>以 HF 仓库 id 指定的模型会<strong>以只读方式从 Hub 挂载</strong>，而不是下载，因此服务器启动时无需下载步骤。受限（gated）模型在你的账户获得访问权限后也以同样方式挂载；若没有访问权限，Job 会在提交时被拒绝，不会产生费用。如需改为在 Job 内下载，请传入 <code class="docutils literal notranslate"><span class="pre">--no-mount-models</span> <span class="pre">--hf-token</span></code>。</p>
 </section>
 <section id="id2">
-<h2>第 1 步 —— 配置服务器<a class="headerlink" href="#id2" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id2'">¶</a></h2>
+<span id="第-1-步--配置服务器"></span><h2>第 1 步 —— 配置服务器<a class="headerlink" href="#id2" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id2'">¶</a></h2>
 <p>部署辅助脚本 <a class="reference external" href="https://github.com/agentscope-ai/TuFT/tree/main/deploy/hf_jobs/launch.py"><code class="docutils literal notranslate"><span class="pre">deploy/hf_jobs/launch.py</span></code></a>
 是<strong>由配置文件驱动</strong>的：你编辑一个标准的 <code class="docutils literal notranslate"><span class="pre">tuft_config.yaml</span></code>（与 <code class="docutils literal notranslate"><span class="pre">tuft</span> <span class="pre">launch</span> <span class="pre">--config</span></code> 使用的文件相同）并运行该脚本。Jobs 的基础设施配置放在一个可选的 <code class="docutils literal notranslate"><span class="pre">hf_jobs:</span></code> 段中，它会在服务器读取配置之前被剥离。</p>
 <p>将以下内容保存为 <code class="docutils literal notranslate"><span class="pre">yoda_hf_jobs.yaml</span></code>：</p>
@@ -219,7 +219,7 @@
 </div>
 </section>
 <section id="job">
-<h2>第 2 步 —— 启动 Job<a class="headerlink" href="#job" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#job'">¶</a></h2>
+<span id="第-2-步--启动-job"></span><h2>第 2 步 —— 启动 Job<a class="headerlink" href="#job" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#job'">¶</a></h2>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><code><span id="line-1">python<span class="w"> </span>deploy/hf_jobs/launch.py<span class="w"> </span>--config<span class="w"> </span>yoda_hf_jobs.yaml
 </span></code></pre></div>
 </div>
@@ -246,7 +246,7 @@
 <p><strong>私有网络。</strong> 使用 <code class="docutils literal notranslate"><span class="pre">--network-group</span> <span class="pre">&lt;name&gt;</span></code> 时，同一组内的其他 Job 可以通过 <code class="docutils literal notranslate"><span class="pre">http://${HF_NETWORK_GROUP_PREFIX}tuft:10610</span></code> 直接访问服务器，无需经过代理——当训练循环本身也作为 Job 运行时很有用。</p>
 </section>
 <section id="yoda-lora">
-<h2>第 3 步 —— 在本地（笔记本）训练 Yoda LoRA<a class="headerlink" href="#yoda-lora" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#yoda-lora'">¶</a></h2>
+<span id="第-3-步--在本地笔记本训练-yoda-lora"></span><h2>第 3 步 —— 在本地（笔记本）训练 Yoda LoRA<a class="headerlink" href="#yoda-lora" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#yoda-lora'">¶</a></h2>
 <p>训练脚本 <a class="reference external" href="https://github.com/agentscope-ai/TuFT/tree/main/examples/personality_sft/train.py"><code class="docutils literal notranslate"><span class="pre">examples/personality_sft/train.py</span></code></a>
 是一个<strong>客户端</strong>，通过 Tinker SDK 以 HTTP 方式连接到正在运行的服务器。当 URL 是 <code class="docutils literal notranslate"><span class="pre">*.hf.jobs</span></code> 地址时，它会自动附加你的 HF token（来自 <code class="docutils literal notranslate"><span class="pre">hf</span> <span class="pre">auth</span> <span class="pre">login</span></code> 或 <code class="docutils literal notranslate"><span class="pre">HF_TOKEN</span></code>）；使用 <code class="docutils literal notranslate"><span class="pre">--public</span></code> 启动的 Job 只需要 <code class="docutils literal notranslate"><span class="pre">tml-</span></code> 密钥。聊天模板需要 <code class="docutils literal notranslate"><span class="pre">jinja2</span></code>：</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><code><span id="line-1">pip<span class="w"> </span>install<span class="w"> </span>tinker<span class="w"> </span>transformers<span class="w"> </span>jinja2
@@ -271,7 +271,7 @@
 </div>
 </section>
 <section id="id3">
-<h2>第 4 步 —— 下载适配器<a class="headerlink" href="#id3" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id3'">¶</a></h2>
+<span id="第-4-步--下载适配器"></span><h2>第 4 步 —— 下载适配器<a class="headerlink" href="#id3" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id3'">¶</a></h2>
 <p>训练会将一个标准的 <a class="reference external" href="https://huggingface.co/docs/peft">PEFT</a> LoRA 适配器写入检查点 bucket。使用打印出的 <code class="docutils literal notranslate"><span class="pre">run_id</span></code> 将其同步到本地：</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><code><span id="line-1">hf<span class="w"> </span>buckets<span class="w"> </span>sync<span class="w"> </span>hf://buckets/&lt;you&gt;/tuft-checkpoints/&lt;run_id&gt;<span class="w"> </span>./weights/&lt;run_id&gt;
 </span><span id="line-2"><span class="c1"># -&gt; ./weights/&lt;run_id&gt;/yoda-final/adapter/{adapter_config.json, adapter_model.safetensors}</span>
@@ -280,7 +280,7 @@
 <p>如需将其合并为完整模型权重，请参阅 <a class="reference internal" href="modal.html"><span class="std std-doc">Modal 指南的第 4 步</span></a>。</p>
 </section>
 <section id="id4">
-<h2>第 5 步 —— 销毁（终止）<a class="headerlink" href="#id4" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id4'">¶</a></h2>
+<span id="第-5-步--销毁终止"></span><h2>第 5 步 —— 销毁（终止）<a class="headerlink" href="#id4" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id4'">¶</a></h2>
 <p>HF Jobs <strong>不会缩容至零</strong>：Job 会一直计费，直到达到其 <code class="docutils literal notranslate"><span class="pre">timeout</span></code> 或被你取消。</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><code><span id="line-1">python<span class="w"> </span>deploy/hf_jobs/launch.py<span class="w"> </span>--status<span class="w"> </span>--config<span class="w"> </span>yoda_hf_jobs.yaml<span class="w">   </span><span class="c1"># list TuFT Jobs</span>
 </span><span id="line-2">python<span class="w"> </span>deploy/hf_jobs/launch.py<span class="w"> </span>--down<span class="w"> </span>--config<span class="w"> </span>yoda_hf_jobs.yaml<span class="w">     </span><span class="c1"># or --job-id &lt;id&gt; --namespace &lt;ns&gt;</span>
@@ -289,7 +289,7 @@
 <p>传入 <code class="docutils literal notranslate"><span class="pre">--config</span></code> 时，<code class="docutils literal notranslate"><span class="pre">--down</span></code> 和 <code class="docutils literal notranslate"><span class="pre">--status</span></code> 会使用其中的 <code class="docutils literal notranslate"><span class="pre">hf_jobs.name</span></code> 和 <code class="docutils literal notranslate"><span class="pre">hf_jobs.namespace</span></code>，因此在组织下启动的 Job 也能被找到。你的适配器会保留在 bucket 中，直到你将其删除。</p>
 </section>
 <section id="gpu-fsdp">
-<h2>多 GPU 训练（FSDP）<a class="headerlink" href="#gpu-fsdp" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#gpu-fsdp'">¶</a></h2>
+<span id="多-gpu-训练fsdp"></span><h2>多 GPU 训练（FSDP）<a class="headerlink" href="#gpu-fsdp" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#gpu-fsdp'">¶</a></h2>
 <p>在多 GPU 规格上，请将 GPU 分配给 FSDP 训练和 vLLM 采样，而不是让二者共置（colocate）。以下布局使用 <code class="docutils literal notranslate"><span class="pre">l4x4</span></code> 的全部四块 GPU：</p>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><code><span id="line-1"><span class="nt">supported_models</span><span class="p">:</span>
 </span><span id="line-2"><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">model_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Qwen/Qwen3-4B</span>
@@ -309,7 +309,7 @@
 <p>在该布局下，vLLM 运行在 GPU 0–1 上，FSDP worker 运行在 GPU 2–3 上。FSDP 适配器以相同的目录结构写入同一个 bucket，并可用标准 PEFT 加载。L4 之间通过 PCIe 通信，因此在 <code class="docutils literal notranslate"><span class="pre">l4x4</span></code> 上对 <code class="docutils literal notranslate"><span class="pre">Qwen/Qwen3-4B</span></code> 执行一个 SFT 步骤需要数秒；如需更高吞吐量，请选择更大的规格。</p>
 </section>
 <section id="id5">
-<h2>后续步骤<a class="headerlink" href="#id5" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id5'">¶</a></h2>
+<span id="后续步骤"></span><h2>后续步骤<a class="headerlink" href="#id5" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id5'">¶</a></h2>
 <ul class="simple">
 <li><p>尝试更大的模型（例如 <code class="docutils literal notranslate"><span class="pre">Qwen/Qwen3-4B</span></code>）：修改配置中的两个名称，并将 <code class="docutils literal notranslate"><span class="pre">hf_jobs.flavor</span></code> 设置为 <code class="docutils literal notranslate"><span class="pre">a100-large</span></code>（或传入 <code class="docutils literal notranslate"><span class="pre">--flavor</span> <span class="pre">a100-large</span></code>）。</p></li>
 <li><p>需要缩容至零请参阅 <a class="reference internal" href="modal.html"><span class="std std-doc">Modal 指南</span></a>，需要专用虚拟机请参阅 <a class="reference internal" href="lambda.html"><span class="std std-doc">Lambda Cloud</span></a>。</p></li>
@@ -344,9 +344,9 @@
 <script src="../_static/documentation_options.js?v=88bc7887"></script>
 <script src="../_static/doctools.js?v=9bcbadda"></script>
 <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
-<script defer="defer" src="../_static/theme.js?v=5db23cf8"></script>
+<script defer="defer" src="../_static/theme.js?v=49cc6205"></script>
 <script src="../_static/translations.js?v=beaddf03"></script>
-<script src="../_static/design-tabs.js?v=f930bc37"></script>
+<script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
 <script src="../_static/custom.js?v=d0898e36"></script>
 </body>
 </html>

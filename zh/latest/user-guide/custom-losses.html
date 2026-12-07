@@ -25,10 +25,10 @@
 <meta content="自定义损失 | TuFT" property="og:title"/>
 <meta content="自定义损失 | TuFT" name="twitter:title"/>
 <link href="../_static/pygments.css?v=03e43079" rel="stylesheet" type="text/css"/>
-<link href="../_static/theme.css?v=d6d7c91b" rel="stylesheet" type="text/css"/>
-<link href="../_static/sphinx-design.min.css?v=95c83b7e" rel="stylesheet" type="text/css"/>
+<link href="../_static/theme.css?v=009055c6" rel="stylesheet" type="text/css"/>
+<link href="../_static/sphinx-design.min.css?v=6a604523" rel="stylesheet" type="text/css"/>
 <link href="../_static/custom.css?v=ad1d39bd" rel="stylesheet" type="text/css"/>
-<link href="../_static/awesome-sphinx-design.css?v=a81faafa" rel="stylesheet" type="text/css"/>
+<link href="../_static/awesome-sphinx-design.css?v=b41b1d54" rel="stylesheet" type="text/css"/>
 <link href="../_static/logo_wo_text.svg" rel="icon"/>
 <link href="../search.html" rel="search" title="搜索"/>
 <link href="../genindex.html" rel="index" title="索引"/>
@@ -143,7 +143,7 @@
 </nav>
 <div id="content" role="main">
 <section class="tex2jax_ignore mathjax_ignore" id="id1">
-<h1>自定义损失<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h1>
+<span id="自定义损失"></span><h1>自定义损失<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h1>
 <p>使用 Tinker SDK 的 <code class="docutils literal notranslate"><span class="pre">forward_backward_custom</span></code> 方法，可以把 TuFT 的训练损失写成一个普通的 PyTorch 函数——例如把直接偏好优化（DPO）与负对数似然（NLL）组合起来。自定义损失同时支持两种训练后端（<code class="docutils literal notranslate"><span class="pre">hf</span></code> 与 <code class="docutils literal notranslate"><span class="pre">fsdp</span></code>）。你的函数只在客户端进程中运行；服务器只执行自己内置的损失。</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><code><span id="line-1"><span class="k">def</span><span class="w"> </span><span class="nf">my_loss</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">types</span><span class="o">.</span><span class="n">Datum</span><span class="p">],</span> <span class="n">logprobs_list</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">]):</span>
 </span><span id="line-2">    <span class="c1"># 把逐 token 对数概率组合成一个可微的标量。</span>
@@ -157,7 +157,7 @@
 </div>
 <hr class="docutils"/>
 <section id="id2">
-<h2>您将学到<a class="headerlink" href="#id2" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id2'">¶</a></h2>
+<span id="您将学到"></span><h2>您将学到<a class="headerlink" href="#id2" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id2'">¶</a></h2>
 <ol class="arabic simple">
 <li><p>什么时候该用 <code class="docutils literal notranslate"><span class="pre">forward_backward_custom</span></code>，而不是内置的 <code class="docutils literal notranslate"><span class="pre">loss_fn</span></code></p></li>
 <li><p>一次自定义损失调用中，客户端和服务器各做了什么</p></li>
@@ -168,7 +168,7 @@
 </section>
 <hr class="docutils"/>
 <section id="id3">
-<h2>目录<a class="headerlink" href="#id3" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id3'">¶</a></h2>
+<span id="目录"></span><h2>目录<a class="headerlink" href="#id3" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id3'">¶</a></h2>
 <ol class="arabic simple">
 <li><p><a class="reference internal" href="#id4">何时使用自定义损失</a></p></li>
 <li><p><a class="reference internal" href="#id5">自定义损失的工作原理</a></p></li>
@@ -183,7 +183,7 @@
 </section>
 <hr class="docutils"/>
 <section id="id4">
-<h2>何时使用自定义损失<a class="headerlink" href="#id4" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id4'">¶</a></h2>
+<span id="何时使用自定义损失"></span><h2>何时使用自定义损失<a class="headerlink" href="#id4" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id4'">¶</a></h2>
 <p>TuFT 内置的服务器端损失函数——<code class="docutils literal notranslate"><span class="pre">cross_entropy</span></code>、<code class="docutils literal notranslate"><span class="pre">importance_sampling</span></code>、<code class="docutils literal notranslate"><span class="pre">ppo</span></code>、<code class="docutils literal notranslate"><span class="pre">cispo</span></code>、<code class="docutils literal notranslate"><span class="pre">dro</span></code> 和 <code class="docutils literal notranslate"><span class="pre">trinity_ppo</span></code>——在 <code class="docutils literal notranslate"><span class="pre">forward_backward(data,</span> <span class="pre">loss_fn=...)</span></code> 中按名称选用。服务器只接受这些已注册名称，因此客户端无法在共享基础设施上运行任意 Python 代码。</p>
 <p>当你的目标函数是<strong>逐 token 目标对数概率</strong>的可微函数、却不在这些内置函数之列时，就该用 <code class="docutils literal notranslate"><span class="pre">forward_backward_custom</span></code> 了。典型场景：</p>
 <ul class="simple">
@@ -199,7 +199,7 @@
 </section>
 <hr class="docutils"/>
 <section id="ppo">
-<h2>服务器端按回复归一化的 PPO<a class="headerlink" href="#ppo" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#ppo'">¶</a></h2>
+<span id="服务器端按回复归一化的-ppo"></span><h2>服务器端按回复归一化的 PPO<a class="headerlink" href="#ppo" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#ppo'">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">trinity_ppo</span></code> 实现 dual-clipped PPO 和可选的 K2 KL 惩罚。它先对每条 datum
 的有效回复 token 求均值，再对 datum 求均值，与 Trinity 的客户端目标一致。
 HF 与 FSDP 后端均支持此损失。</p>
@@ -233,7 +233,7 @@ datum；这些 datum 贡献零损失。这样 SDK 分块、后端微批和 FSDP 
 不要直接平均大小不同的分块的均值。</p>
 </section>
 <section id="id5">
-<h2>自定义损失的工作原理<a class="headerlink" href="#id5" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id5'">¶</a></h2>
+<span id="自定义损失的工作原理"></span><h2>自定义损失的工作原理<a class="headerlink" href="#id5" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id5'">¶</a></h2>
 <p><strong>对数概率</strong>是模型给目标 token 打出的分数，以对数刻度表示。<strong>梯度</strong>描述模型中某个值发生变化时，损失会如何随之变化。TuFT 靠这两样东西，就能在不把你的 Python 函数发给服务器的前提下，用你的损失来训练。</p>
 <figure class="align-center" id="id12">
 <a class="reference internal image-reference" href="../_images/custom-loss-two-pass.svg"><img alt="自定义损失调用先从服务器读取 token 对数概率，在客户端计算损失及其导数，再把 token 权重发回服务器进行第二遍计算，累积模型梯度。" src="../_images/custom-loss-two-pass.svg" style="width: 820px;"/>
@@ -264,7 +264,7 @@ datum；这些 datum 贡献零损失。这样 SDK 分块、后端微批和 FSDP 
 </section>
 <hr class="docutils"/>
 <section id="id6">
-<h2>监督微调示例<a class="headerlink" href="#id6" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id6'">¶</a></h2>
+<span id="监督微调示例"></span><h2>监督微调示例<a class="headerlink" href="#id6" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id6'">¶</a></h2>
 <p>可在任何 TuFT 服务器（HF 或 FSDP 后端）上运行——先按<a class="reference internal" href="../getting-started/quickstart.html"><span class="std std-doc">快速开始</span></a>启动一台服务器，然后：</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><code><span id="line-1"><span class="kn">import</span><span class="w"> </span><span class="nn">tinker</span>
 </span><span id="line-2"><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
@@ -326,7 +326,7 @@ datum；这些 datum 贡献零损失。这样 SDK 分块、后端微批和 FSDP 
 </section>
 <hr class="docutils"/>
 <section id="dpo-nll">
-<h2>DPO + NLL 示例<a class="headerlink" href="#dpo-nll" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#dpo-nll'">¶</a></h2>
+<span id="dpo--nll-示例"></span><h2>DPO + NLL 示例<a class="headerlink" href="#dpo-nll" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#dpo-nll'">¶</a></h2>
 <p>直接偏好优化（DPO）训练模型给 chosen 回复打出高于 rejected 回复的分数。偏好项的定义出自 <a class="reference external" href="https://arxiv.org/abs/2305.18290">DPO 原始论文</a>。<a class="reference external" href="https://arxiv.org/abs/2511.01689">Open Character Training</a> 在其基础上组合了 chosen 回复的平均负对数似然（NLL）和一个小的逐 token 稳定项。在 DPO 上叠加 chosen NLL 的做法也见于 <a class="reference external" href="https://arxiv.org/abs/2405.16436">Regularized Preference Optimization</a>。</p>
 <p>对每条回复，示例先在回复 token 上对策略与参考模型的对数概率之差求和；DPO 在每对 chosen/rejected 内部比较这两个和。完整的批次损失为：</p>
 <div class="math notranslate nohighlight">
@@ -407,7 +407,7 @@ datum；这些 datum 贡献零损失。这样 SDK 分块、后端微批和 FSDP 
 </section>
 <hr class="docutils"/>
 <section id="id7">
-<h2>支持的输入<a class="headerlink" href="#id7" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id7'">¶</a></h2>
+<span id="支持的输入"></span><h2>支持的输入<a class="headerlink" href="#id7" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id7'">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">loss_type_input="logprobs"</span></code> 是目前唯一支持的输入类型（也是默认值）。每个 datum 的 <code class="docutils literal notranslate"><span class="pre">loss_fn_inputs</span></code> 只允许<strong>恰好</strong>包含：</p>
 <table class="docutils align-default">
 <thead>
@@ -434,7 +434,7 @@ datum；这些 datum 贡献零损失。这样 SDK 分块、后端微批和 FSDP 
 <p>回调必须返回一个<strong>标量 torch 张量</strong>（对各对数概率张量可微）和一个 <strong><code class="docutils literal notranslate"><span class="pre">dict[str,</span> <span class="pre">float]</span></code></strong> 指标字典。指标名建议采用 <code class="docutils literal notranslate"><span class="pre">"name:sum"</span></code>、<code class="docutils literal notranslate"><span class="pre">"name:mean"</span></code> 这样的 Tinker 命名惯例。自定义指标只在完整的输入批次上计算一次，并在客户端合并；即使 TuFT 把请求拆成更小的服务器端批次，也不会再次聚合。</p>
 </section>
 <section id="id8">
-<h2>运行时开销<a class="headerlink" href="#id8" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id8'">¶</a></h2>
+<span id="运行时开销"></span><h2>运行时开销<a class="headerlink" href="#id8" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id8'">¶</a></h2>
 <ul class="simple">
 <li><p><strong>多一次前向计算。</strong> 每次 <code class="docutils literal notranslate"><span class="pre">forward_backward_custom</span></code> 需要<em>两次</em>前向加一次反向（内置损失只需一次前向加一次反向），外加一个网络来回：把对数概率发给客户端、再把权重发回来。实际耗时取决于模型、硬件、批次大小和网络延迟。</p></li>
 <li><p><strong>显存。</strong> 两个后端的第一遍都在 <code class="docutils literal notranslate"><span class="pre">torch.no_grad()</span></code> 下运行，PyTorch 不保存梯度计算图。峰值显存由反向传播决定，与内置损失相同。</p></li>
@@ -443,7 +443,7 @@ datum；这些 datum 贡献零损失。这样 SDK 分块、后端微批和 FSDP 
 </ul>
 </section>
 <section id="id9">
-<h2>错误处理<a class="headerlink" href="#id9" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id9'">¶</a></h2>
+<span id="错误处理"></span><h2>错误处理<a class="headerlink" href="#id9" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id9'">¶</a></h2>
 <ul class="simple">
 <li><p><strong>未知的损失名到不了模型。</strong> <code class="docutils literal notranslate"><span class="pre">/forward_backward</span></code> 只接受已注册的内置名称，其余一律返回 <strong>422</strong>。<code class="docutils literal notranslate"><span class="pre">forward_backward_custom</span></code> 的服务器端工作复用现有内置损失，因此不需要新增任何服务器端名称。</p></li>
 <li><p><strong>datum 输入格式错误</strong>会收到针对 <code class="docutils literal notranslate"><span class="pre">loss_fn_inputs</span></code> 的具体报错。不支持的键在第一遍之前就被 SDK 拒绝；键、形状、数据类型不匹配则由服务器校验。<code class="docutils literal notranslate"><span class="pre">target_tokens</span></code> 和 <code class="docutils literal notranslate"><span class="pre">weights</span></code> 的长度必须与模型输入一致。</p></li>
@@ -451,7 +451,7 @@ datum；这些 datum 贡献零损失。这样 SDK 分块、后端微批和 FSDP 
 </ul>
 </section>
 <section id="id10">
-<h2>自定义步骤有何不同<a class="headerlink" href="#id10" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id10'">¶</a></h2>
+<span id="自定义步骤有何不同"></span><h2>自定义步骤有何不同<a class="headerlink" href="#id10" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id10'">¶</a></h2>
 <ul class="simple">
 <li><p><strong>第一遍只读模型。</strong> 不改权重，不积梯度。回调失败时训练运行不受影响，可直接重试。</p></li>
 <li><p><strong>第二遍与普通的 <code class="docutils literal notranslate"><span class="pre">forward_backward</span></code> 无异。</strong> 梯度持续累积到下一次 <code class="docutils literal notranslate"><span class="pre">optim_step</span></code>，因此可以在一次优化器更新之前叠加自定义梯度和内置梯度。</p></li>
@@ -461,7 +461,7 @@ datum；这些 datum 贡献零损失。这样 SDK 分块、后端微批和 FSDP 
 </section>
 <hr class="docutils"/>
 <section id="id11">
-<h2>常见问题<a class="headerlink" href="#id11" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id11'">¶</a></h2>
+<span id="常见问题"></span><h2>常见问题<a class="headerlink" href="#id11" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#id11'">¶</a></h2>
 <p><strong>问：哪些 SDK 版本可用？</strong>
 <code class="docutils literal notranslate"><span class="pre">forward_backward_custom</span></code> 配合 <code class="docutils literal notranslate"><span class="pre">loss_type_input="logprobs"</span></code> 在 TuFT 锁定的 Tinker SDK 版本（0.25.x，见 <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code>）上验证通过。该机制只依赖稳定的 <code class="docutils literal notranslate"><span class="pre">forward</span></code> 与 <code class="docutils literal notranslate"><span class="pre">forward_backward</span></code> 请求。</p>
 <p><strong>问：能用对数概率以外的输入（比如完整 logits）吗？</strong>
@@ -503,9 +503,9 @@ datum；这些 datum 贡献零损失。这样 SDK 分块、后端微批和 FSDP 
 <script src="../_static/documentation_options.js?v=88bc7887"></script>
 <script src="../_static/doctools.js?v=9bcbadda"></script>
 <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
-<script defer="defer" src="../_static/theme.js?v=5db23cf8"></script>
+<script defer="defer" src="../_static/theme.js?v=49cc6205"></script>
 <script src="../_static/translations.js?v=beaddf03"></script>
-<script src="../_static/design-tabs.js?v=f930bc37"></script>
+<script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
 <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
 <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 <script src="../_static/custom.js?v=d0898e36"></script>

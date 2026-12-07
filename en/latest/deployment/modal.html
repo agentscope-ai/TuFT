@@ -25,10 +25,10 @@
 <meta content="Deploy on Modal | TuFT" property="og:title"/>
 <meta content="Deploy on Modal | TuFT" name="twitter:title"/>
 <link href="../_static/pygments.css?v=03e43079" rel="stylesheet" type="text/css"/>
-<link href="../_static/theme.css?v=d6d7c91b" rel="stylesheet" type="text/css"/>
-<link href="../_static/sphinx-design.min.css?v=95c83b7e" rel="stylesheet" type="text/css"/>
+<link href="../_static/theme.css?v=009055c6" rel="stylesheet" type="text/css"/>
+<link href="../_static/sphinx-design.min.css?v=6a604523" rel="stylesheet" type="text/css"/>
 <link href="../_static/custom.css?v=ad1d39bd" rel="stylesheet" type="text/css"/>
-<link href="../_static/awesome-sphinx-design.css?v=a81faafa" rel="stylesheet" type="text/css"/>
+<link href="../_static/awesome-sphinx-design.css?v=b41b1d54" rel="stylesheet" type="text/css"/>
 <link href="../_static/logo_wo_text.svg" rel="icon"/>
 <link href="../search.html" rel="search" title="Search"/>
 <link href="../genindex.html" rel="index" title="Index"/>
@@ -181,7 +181,7 @@ models, create a <a class="reference external" href="https://modal.com/docs/guid
 <code class="docutils literal notranslate"><span class="pre">HF_TOKEN</span></code> and pass <code class="docutils literal notranslate"><span class="pre">--hf-secret</span> <span class="pre">&lt;secret-name&gt;</span></code> to the launcher.</p>
 </section>
 <section id="step-1-configure-the-server">
-<h2>Step 1 — Configure the server<a class="headerlink" href="#step-1-configure-the-server" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#step-1-configure-the-server'">¶</a></h2>
+<span id="step-1--configure-the-server"></span><h2>Step 1 — Configure the server<a class="headerlink" href="#step-1-configure-the-server" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#step-1-configure-the-server'">¶</a></h2>
 <p>The deploy helper <a class="reference external" href="https://github.com/agentscope-ai/TuFT/tree/main/deploy/modal/launch.py"><code class="docutils literal notranslate"><span class="pre">deploy/modal/launch.py</span></code></a>
 is <strong>config-file driven</strong>: you edit a standard <code class="docutils literal notranslate"><span class="pre">tuft_config.yaml</span></code> (the same file
 <code class="docutils literal notranslate"><span class="pre">tuft</span> <span class="pre">launch</span> <span class="pre">--config</span></code> uses) and run the script. Modal infra goes in an optional <code class="docutils literal notranslate"><span class="pre">modal:</span></code>
@@ -230,7 +230,7 @@ and the example used below ships its own
 </div>
 </section>
 <section id="step-2-deploy-to-modal">
-<h2>Step 2 — Deploy to Modal<a class="headerlink" href="#step-2-deploy-to-modal" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#step-2-deploy-to-modal'">¶</a></h2>
+<span id="step-2--deploy-to-modal"></span><h2>Step 2 — Deploy to Modal<a class="headerlink" href="#step-2-deploy-to-modal" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#step-2-deploy-to-modal'">¶</a></h2>
 <p>Run the launcher in the <strong>foreground</strong> so the server is torn down automatically when you
 press <code class="docutils literal notranslate"><span class="pre">Ctrl-C</span></code>:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><code><span id="line-1">python<span class="w"> </span>deploy/modal/launch.py<span class="w"> </span>--config<span class="w"> </span>yoda_modal.yaml<span class="w"> </span>--foreground
@@ -259,7 +259,7 @@ keeps running until you <code class="docutils literal notranslate"><span class="
 (<code class="docutils literal notranslate"><span class="pre">tuft-checkpoints</span></code>) so your adapters survive container shutdown.</p>
 </section>
 <section id="step-3-train-the-yoda-lora-from-your-laptop">
-<h2>Step 3 — Train the Yoda LoRA from your laptop<a class="headerlink" href="#step-3-train-the-yoda-lora-from-your-laptop" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#step-3-train-the-yoda-lora-from-your-laptop'">¶</a></h2>
+<span id="step-3--train-the-yoda-lora-from-your-laptop"></span><h2>Step 3 — Train the Yoda LoRA from your laptop<a class="headerlink" href="#step-3-train-the-yoda-lora-from-your-laptop" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#step-3-train-the-yoda-lora-from-your-laptop'">¶</a></h2>
 <p>The training script <a class="reference external" href="https://github.com/agentscope-ai/TuFT/tree/main/examples/personality_sft/train.py"><code class="docutils literal notranslate"><span class="pre">examples/personality_sft/train.py</span></code></a>
 is a <strong>client</strong> that connects to the running server over HTTP via the Tinker SDK — it needs
 only CPU-side dependencies:</p>
@@ -325,7 +325,7 @@ different character.</p>
 </div>
 </section>
 <section id="step-4-download-the-adapter">
-<h2>Step 4 — Download the adapter<a class="headerlink" href="#step-4-download-the-adapter" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#step-4-download-the-adapter'">¶</a></h2>
+<span id="step-4--download-the-adapter"></span><h2>Step 4 — Download the adapter<a class="headerlink" href="#step-4-download-the-adapter" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#step-4-download-the-adapter'">¶</a></h2>
 <p>Training writes a standard <a class="reference external" href="https://huggingface.co/docs/peft">PEFT</a> LoRA adapter to the
 server’s <code class="docutils literal notranslate"><span class="pre">checkpoint_dir</span></code>, which on Modal is the <code class="docutils literal notranslate"><span class="pre">tuft-checkpoints</span></code>
 <a class="reference external" href="https://modal.com/docs/guide/volumes">Volume</a>. The script prints a <code class="docutils literal notranslate"><span class="pre">run_id</span></code> — use it to
@@ -346,7 +346,7 @@ download the adapter with <a class="reference external" href="https://modal.com/
 </div>
 </section>
 <section id="step-5-tear-down">
-<h2>Step 5 — Tear down<a class="headerlink" href="#step-5-tear-down" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#step-5-tear-down'">¶</a></h2>
+<span id="step-5--tear-down"></span><h2>Step 5 — Tear down<a class="headerlink" href="#step-5-tear-down" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#step-5-tear-down'">¶</a></h2>
 <p>If you deployed in the foreground, just press <code class="docutils literal notranslate"><span class="pre">Ctrl-C</span></code>. For a detached deploy:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><code><span id="line-1">python<span class="w"> </span>deploy/modal/launch.py<span class="w"> </span>--down<span class="w"> </span>--name<span class="w"> </span>tuft-yoda
 </span></code></pre></div>
@@ -399,8 +399,8 @@ under <code class="docutils literal notranslate"><span class="pre">authorized_us
 <script src="../_static/documentation_options.js?v=000c92bf"></script>
 <script src="../_static/doctools.js?v=9bcbadda"></script>
 <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
-<script defer="defer" src="../_static/theme.js?v=5db23cf8"></script>
-<script src="../_static/design-tabs.js?v=f930bc37"></script>
+<script defer="defer" src="../_static/theme.js?v=49cc6205"></script>
+<script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
 <script src="../_static/custom.js?v=d0898e36"></script>
 </body>
 </html>

@@ -25,10 +25,10 @@
 <meta content="Custom Losses | TuFT" property="og:title"/>
 <meta content="Custom Losses | TuFT" name="twitter:title"/>
 <link href="../_static/pygments.css?v=03e43079" rel="stylesheet" type="text/css"/>
-<link href="../_static/theme.css?v=d6d7c91b" rel="stylesheet" type="text/css"/>
-<link href="../_static/sphinx-design.min.css?v=95c83b7e" rel="stylesheet" type="text/css"/>
+<link href="../_static/theme.css?v=009055c6" rel="stylesheet" type="text/css"/>
+<link href="../_static/sphinx-design.min.css?v=6a604523" rel="stylesheet" type="text/css"/>
 <link href="../_static/custom.css?v=ad1d39bd" rel="stylesheet" type="text/css"/>
-<link href="../_static/awesome-sphinx-design.css?v=a81faafa" rel="stylesheet" type="text/css"/>
+<link href="../_static/awesome-sphinx-design.css?v=b41b1d54" rel="stylesheet" type="text/css"/>
 <link href="../_static/logo_wo_text.svg" rel="icon"/>
 <link href="../search.html" rel="search" title="Search"/>
 <link href="../genindex.html" rel="index" title="Index"/>
@@ -160,7 +160,7 @@ function runs in the client process; the server runs only its built-in losses.</
 </div>
 <hr class="docutils"/>
 <section id="what-you-ll-learn">
-<h2>What You’ll Learn<a class="headerlink" href="#what-you-ll-learn" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#what-you-ll-learn'">¶</a></h2>
+<span id="what-youll-learn"></span><h2>What You’ll Learn<a class="headerlink" href="#what-you-ll-learn" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#what-you-ll-learn'">¶</a></h2>
 <ol class="arabic simple">
 <li><p>When to reach for <code class="docutils literal notranslate"><span class="pre">forward_backward_custom</span></code> instead of a built-in <code class="docutils literal notranslate"><span class="pre">loss_fn</span></code></p></li>
 <li><p>What the client and server do during a custom-loss call</p></li>
@@ -358,7 +358,7 @@ into the returned <code class="docutils literal notranslate"><span class="pre">r
 </section>
 <hr class="docutils"/>
 <section id="dpo-nll-example">
-<h2>DPO + NLL Example<a class="headerlink" href="#dpo-nll-example" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#dpo-nll-example'">¶</a></h2>
+<span id="dpo--nll-example"></span><h2>DPO + NLL Example<a class="headerlink" href="#dpo-nll-example" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#dpo-nll-example'">¶</a></h2>
 <p>Direct Preference Optimization (DPO) trains the model to score a chosen response above a rejected
 response. The original <a class="reference external" href="https://arxiv.org/abs/2305.18290">DPO paper</a> defines the preference term.
 <a class="reference external" href="https://arxiv.org/abs/2511.01689">Open Character Training</a> combines it with mean negative
@@ -532,7 +532,7 @@ loss functions.</p></li>
 </section>
 <hr class="docutils"/>
 <section id="q-a">
-<h2>Q&amp;A<a class="headerlink" href="#q-a" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#q-a'">¶</a></h2>
+<span id="qa"></span><h2>Q&amp;A<a class="headerlink" href="#q-a" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#q-a'">¶</a></h2>
 <p><strong>Q: Which SDK versions work?</strong>
 <code class="docutils literal notranslate"><span class="pre">forward_backward_custom</span></code> with <code class="docutils literal notranslate"><span class="pre">loss_type_input="logprobs"</span></code> is validated against the Tinker SDK
 release TuFT pins (0.25.x, see <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code>). The mechanism relies only on the stable
@@ -582,8 +582,8 @@ run the same math on log-probabilities returned by <code class="docutils literal
 <script src="../_static/documentation_options.js?v=000c92bf"></script>
 <script src="../_static/doctools.js?v=9bcbadda"></script>
 <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
-<script defer="defer" src="../_static/theme.js?v=5db23cf8"></script>
-<script src="../_static/design-tabs.js?v=f930bc37"></script>
+<script defer="defer" src="../_static/theme.js?v=49cc6205"></script>
+<script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
 <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
 <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 <script src="../_static/custom.js?v=d0898e36"></script>
