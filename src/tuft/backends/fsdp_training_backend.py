@@ -39,6 +39,7 @@ from tuft.backends.fsdp_engine import (
     FSDPModelConfig,
     build_base_model,
     forward_backward as fsdp_forward_backward,
+    merge_fsdp_metrics,
 )
 from tuft.backends.lora_modules import (
     achievable_lora_target_sets,
@@ -113,35 +114,8 @@ def _shard_list(xs: list[Any], n_shards: int) -> list[list[Any]]:
 def _merge_metrics(
     results: list[dict[str, Any]], weights: list[int] | None = None
 ) -> dict[str, Any]:
-    """Merge per-shard metrics.
-
-    ``:sum`` metrics are summed; ``:mean`` metrics are averaged weighted by the
-    corresponding shard size (``weights``) so unequal shards do not skew the mean
-    (matches the HF backend, which weights by micro-batch size).
-    """
-    merged: dict[str, Any] = {}
-    mean_acc: dict[str, list[float]] = {}
-
-    for idx, out in enumerate(results):
-        w = float(weights[idx]) if weights is not None and idx < len(weights) else 1.0
-        metrics = out.get("metrics", {}) or {}
-        for k, v in metrics.items():
-            if not isinstance(v, (int, float)):
-                continue
-
-            if k.endswith(":sum"):
-                merged[k] = merged.get(k, 0.0) + float(v)
-            elif k.endswith(":mean"):
-                acc = mean_acc.setdefault(k, [0.0, 0.0])
-                acc[0] += float(v) * w
-                acc[1] += w
-            else:
-                merged[k] = merged.get(k, 0.0) + float(v)
-
-    for k, (weighted_sum, total_weight) in mean_acc.items():
-        merged[k] = weighted_sum / total_weight if total_weight else 0.0
-
-    return merged
+    """Apply the same reductions across shards as within a worker."""
+    return merge_fsdp_metrics([out.get("metrics") or {} for out in results], weights)
 
 
 # Default port for torch.distributed init (multi-GPU). ModelConfig.fsdp_master_port should match.

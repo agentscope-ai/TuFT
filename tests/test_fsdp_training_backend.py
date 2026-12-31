@@ -981,6 +981,63 @@ def test_compute_target_logprobs_matches_log_softmax():
     torch.testing.assert_close(actual, expected)
 
 
+@pytest.mark.parametrize("shard_count,micro_batch_size", [(1, 2), (2, 2), (3, 1), (2, 8)])
+def test_fsdp_metrics_match_unsplit_loss(monkeypatch, shard_count, micro_batch_size):
+    """Uneven micro-batches and shards preserve the per-datum metric reductions."""
+    from types import SimpleNamespace
+
+    import torch
+
+    from tuft.backends import fsdp_engine
+    from tuft.backends.fsdp_training_backend import _merge_metrics, _shard_list
+
+    class TinyModel(torch.nn.Module):
+        def __init__(self):
+            super().__init__()
+            self.table = torch.nn.Embedding(8, 8)
+
+        def forward(self, input_ids, **kwargs):
+            return SimpleNamespace(logits=self.table(input_ids))
+
+    def loss(inputs, config):
+        values = inputs["weights"][:, 0]
+        return inputs["target_logprobs"].sum(), {
+            "value:mean": values.mean().item(),
+            "value:min": values.min().item(),
+            "value:max": values.max().item(),
+            "value:sum": values.sum().item(),
+        }
+
+    monkeypatch.setattr(fsdp_engine, "get_loss_fn", lambda name: loss)
+    model = TinyModel()
+    data = [
+        types.Datum(
+            model_input=types.ModelInput.from_ints([1, 2]),
+            loss_fn_inputs={"weights": types.TensorData(data=[value, 0], dtype="float32")},
+        )
+        for value in [1, 3, 8, 6, 12]
+    ]
+    shards = _shard_list(data, shard_count)
+    sizes = [len(shard) for shard in shards]
+    rounds = max((size + micro_batch_size - 1) // micro_batch_size for size in sizes)
+    results = [
+        fsdp_engine.forward_backward(
+            model,
+            shard,
+            "cross_entropy",
+            None,
+            micro_batch_size,
+            forward_only=True,
+            num_micro_batches=rounds,
+        )
+        for shard in shards
+    ]
+
+    assert _merge_metrics(results, sizes) == pytest.approx(
+        {"value:mean": 6.0, "value:min": 1.0, "value:max": 12.0, "value:sum": 30.0}
+    )
+
+
 def test_forward_backward_micro_batches_preserve_summed_gradients():
     import copy
     from types import SimpleNamespace
