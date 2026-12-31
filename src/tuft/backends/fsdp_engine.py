@@ -325,21 +325,34 @@ def _prepare_loss_fn_inputs(
     return loss_fn_inputs
 
 
-def _merge_micro_metrics(metric_list: list[dict[str, Any]]) -> dict[str, float]:
-    """Combine numeric micro-batch metrics using their declared reduction."""
+def merge_fsdp_metrics(
+    metric_list: list[dict[str, Any]], weights: list[int] | None = None
+) -> dict[str, float]:
+    """Merge numeric metrics from micro-batches or worker shards.
 
-    grouped: dict[str, list[float]] = {}
-    for metrics in metric_list:
-        for key, value in metrics.items():
-            if isinstance(value, (int, float)):
-                grouped.setdefault(key, []).append(float(value))
-
+    Means are weighted by the number of real data points. Keep the existing
+    additive fallback for counters without an explicit reduction suffix.
+    """
     merged: dict[str, float] = {}
-    for key, values in grouped.items():
-        if key.endswith(":mean"):
-            merged[key] = sum(values) / len(values)
-        else:
-            merged[key] = sum(values)
+    mean_weights: dict[str, int] = {}
+    for index, metrics in enumerate(metric_list):
+        weight = weights[index] if weights is not None and index < len(weights) else 1
+        for key, value in metrics.items():
+            if not isinstance(value, (int, float)):
+                continue
+            number = float(value)
+            if key.endswith(":mean"):
+                merged[key] = merged.get(key, 0.0) + number * weight
+                mean_weights[key] = mean_weights.get(key, 0) + weight
+            elif key.endswith(":min"):
+                merged[key] = min(merged.get(key, number), number)
+            elif key.endswith(":max"):
+                merged[key] = max(merged.get(key, number), number)
+            else:
+                merged[key] = merged.get(key, 0.0) + number
+
+    for key, total in mean_weights.items():
+        merged[key] = merged[key] / total if total else 0.0
     return merged
 
 
@@ -388,6 +401,7 @@ def forward_backward(
         raise ValueError(f"Unexpected loss_fn_inputs fields: {sorted(unexpected_keys)}")
     per_sample_logprobs: list[torch.Tensor] = []
     metric_list: list[dict[str, Any]] = []
+    micro_batch_weights: list[int] = []
 
     grad_context = torch.no_grad() if forward_only else nullcontext()
     with grad_context:
@@ -448,6 +462,7 @@ def forward_backward(
                     loss.backward()
             if not padding_round:
                 metric_list.append(metrics)
+                micro_batch_weights.append(len(micro_data))
                 per_sample_logprobs.extend(
                     target_logprobs[row, :length].detach()
                     for row, length in enumerate(batch.lengths)
@@ -455,5 +470,5 @@ def forward_backward(
 
     return {
         "model_output": {"log_probs": per_sample_logprobs},
-        "metrics": _merge_micro_metrics(metric_list),
+        "metrics": merge_fsdp_metrics(metric_list, micro_batch_weights),
     }
